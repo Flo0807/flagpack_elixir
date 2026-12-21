@@ -8,6 +8,8 @@ Flagpack provides 4x3 country flags as `Phoenix.Component`. Based on [flagpack.x
 
 The generation of the flags is inspired by [heroicons_elixir](https://github.com/mveytsman/heroicons_elixir).
 
+[Flag gallery](https://flo0807.github.io/flagpack_elixir/) · [Playground](https://flo0807.github.io/flagpack_elixir/#playground) · [Documentation](https://flo0807.github.io/flagpack_elixir/#docs)
+
 ## Installation
 
 The package can be installed by adding `flagpack` to your list of dependencies in `mix.exs`:
