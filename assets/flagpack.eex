@@ -26,10 +26,11 @@ defmodule Flagpack do
     """
 
   attr :class, :string, default: nil, required: false, doc: "Additional CSS classes to apply to the outer div element."
-  attr :name, :atom, required: true, doc: "The name of the flag to be rendered."
+  attr :name, :any, required: true, doc: "An ISO code, component name or special flag identifier."
 
   @doc """
-  Renders a flag by the given name.
+  Renders a flag by the given name. Accepts atoms, strings and numeric ISO codes.
+  Unknown names raise `ArgumentError`.
 
   ## Examples
 
@@ -38,7 +39,10 @@ defmodule Flagpack do
       <Flagpack.flag name={:usa} class="size-5" />
   """
   def flag(assigns) do
-    apply(Flagpack, assigns.name, [assigns])
+    case fetch(assigns.name) do
+      {:ok, %{component: component}} -> apply(__MODULE__, component, [assigns])
+      :error -> raise ArgumentError, "unknown flag: #{inspect(assigns.name)}"
+    end
   end
 
   <%= for %{func: func, alpha: alpha, svg: svg} <- @flags do %>
