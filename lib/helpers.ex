@@ -529,23 +529,20 @@ defmodule Flagpack.Helpers do
   def country_name_by_alpha(_), do: nil
 
   @doc """
-  Finds all `id` attributes in an SVG and adds an `@id` suffix to ensure that multiple instances
-  of the same flag can be rendered on a page without ID conflicts. It also updates all references
-  to those IDs (in `mask`, `fill`, and `filter` attributes).
+  Scopes SVG IDs and local URL references to the component instance.
+  Rejects duplicate definitions and references that would point outside the SVG.
   """
-  def templatize_ids(svg_string) do
-    ids =
-      ~r/id="([^"]+)"/
-      |> Regex.scan(svg_string)
-      |> Enum.map(fn [_, id] -> id end)
-      |> Enum.uniq()
+  def templatize_ids(svg) do
+    definitions = ~r/\sid="([^"]+)"/
+    ids = for [_, id] <- Regex.scan(definitions, svg), do: id
 
-    Enum.reduce(ids, svg_string, fn original_id, acc ->
-      acc
-      |> String.replace("id=\"#{original_id}\"", "id={\"#{original_id}_\#{@id}\"}")
-      |> String.replace("mask=\"url(##{original_id})\"", "mask={\"url(##{original_id}_\#{@id})\"}")
-      |> String.replace("fill=\"url(##{original_id})\"", "fill={\"url(##{original_id}_\#{@id})\"}")
-      |> String.replace("filter=\"url(##{original_id})\"", "filter={\"url(##{original_id}_\#{@id})\"}")
+    if ids != Enum.uniq(ids), do: raise(ArgumentError, "duplicate SVG IDs")
+
+    scoped = Regex.replace(definitions, svg, fn _, id -> ~s| id={"#{id}_\#{@id}"}| end)
+
+    Regex.replace(~r/([\w-]+)="url\(#([^"]+)\)"/, scoped, fn _, attr, id ->
+      unless id in ids, do: raise(ArgumentError, "unresolved SVG reference to #{inspect(id)}")
+      ~s|#{attr}={"url(##{id}_\#{@id})"}|
     end)
   end
 end

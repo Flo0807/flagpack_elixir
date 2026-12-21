@@ -24,6 +24,23 @@ defmodule Flagpack.HelpersTest do
   end
 
   describe "templatize_ids/1" do
+    test "scopes clip-path references and definitions together" do
+      input = ~s|<g clip-path="url(#clip)"></g><clipPath id="clip"></clipPath>|
+
+      assert Helpers.templatize_ids(input) ==
+               ~s|<g clip-path={"url(#clip_\#{@id})"}></g><clipPath id={"clip_\#{@id}"}></clipPath>|
+    end
+
+    test "rejects duplicate IDs and missing targets" do
+      assert_raise ArgumentError, ~r/duplicate/, fn ->
+        Helpers.templatize_ids(~s|<g id="a"/><g id="a"/>|)
+      end
+
+      assert_raise ArgumentError, ~r/unresolved/, fn ->
+        Helpers.templatize_ids(~s|<g mask="url(#missing)"/>|)
+      end
+    end
+
     test "converts simple id attribute to HEEx template syntax" do
       input = ~s(<mask id="ABW_svg__a" width="32" height="24"></mask>)
       result = Helpers.templatize_ids(input)
@@ -125,7 +142,7 @@ defmodule Flagpack.HelpersTest do
       assert Helpers.templatize_ids("\n\t\r\n") == "\n\t\r\n"
     end
 
-    test "handles SVG with only URL references but no ID definitions" do
+    test "handles multiple URL references" do
       input = """
       <defs>
         <mask id="external_mask"></mask>
