@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.7.0 (2026-12-21)
+
+### New features
+
+- Use alpha-2 components such as `<Flagpack.de />` alongside existing alpha-3
+  components. Discover flags with `Flagpack.all/0`, look up metadata with
+  `Flagpack.fetch/1` and convert codes with `Flagpack.to_alpha2/1` and
+  `Flagpack.to_alpha3/1`. [#269](https://github.com/Flo0807/flagpack_elixir/pull/269)
+- Pass alpha-2, alpha-3, numeric, regional or special identifiers to
+  `Flagpack.flag/1` using either `code` or the existing `name` attribute.
+  Choose `fallback={:globe}` or `fallback={:empty}` for missing or unknown
+  flags. [#271](https://github.com/Flo0807/flagpack_elixir/pull/271)
+
+### Enhancements
+
+- Add Algeria, Christmas Island, Mayotte, Myanmar, Tokelau, the European
+  Union and the rainbow flag, bringing the catalog to 258 flags.
+  [#268](https://github.com/Flo0807/flagpack_elixir/pull/268)
+
+### Bug fixes
+
+- Resolve dynamic names through the flag catalog to prevent recursive calls
+  and dispatch to unrelated functions. Missing or unknown flags now raise
+  `ArgumentError` by default. [#270](https://github.com/Flo0807/flagpack_elixir/pull/270)
+
+[Full changelog](https://github.com/Flo0807/flagpack_elixir/compare/0.6.1...0.7.0)
+
 ## 0.6.1 (2026-12-21)
 
 ### Bug fixes
