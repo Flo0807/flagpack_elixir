@@ -14,7 +14,7 @@
 ### Enhancements
 
 - Check generated components for drift and test all 251 flags through both
-  rendering APIs. The `mix build` generator is now available only in the
+  rendering APIs. The component generator is now available only in the
   source checkout. [#265](https://github.com/Flo0807/flagpack_elixir/pull/265)
 
 [Full changelog](https://github.com/Flo0807/flagpack_elixir/compare/0.6.0...0.6.1)
