@@ -3,6 +3,26 @@ defmodule Flagpack.HelpersTest do
 
   alias Flagpack.Helpers
 
+  describe "country_name_by_alpha/1" do
+    test "resolves standard codes and existing asset aliases" do
+      for {codes, name} <- [
+            {~w(GB GBR GB-UKM), "United Kingdom"},
+            {~w(KN KNA KN-SK), "Saint Kitts and Nevis"},
+            {~w(MC MCO), "Monaco"}
+          ],
+          code <- codes do
+        assert Helpers.country_name_by_alpha(code) == name
+        assert Helpers.country_name_by_alpha(" #{String.downcase(code)} ") == name
+      end
+    end
+
+    test "unknown or empty codes do not match entries without an alpha-3 code" do
+      for invalid <- ["", "  ", "ZZ", nil] do
+        assert Helpers.country_name_by_alpha(invalid) == nil
+      end
+    end
+  end
+
   describe "templatize_ids/1" do
     test "converts simple id attribute to HEEx template syntax" do
       input = ~s(<mask id="ABW_svg__a" width="32" height="24"></mask>)

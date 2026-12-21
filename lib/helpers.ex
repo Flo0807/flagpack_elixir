@@ -28,7 +28,7 @@ defmodule Flagpack.Helpers do
       numeric: "016"
     },
     %{country_name: "Austria", alpha2: "AT", alpha3: "AUT", numeric: "040"},
-    %{country_name: "Australia", alpha2: "AU", alpha3: "AUS", numeric: "016"},
+    %{country_name: "Australia", alpha2: "AU", alpha3: "AUS", numeric: "036"},
     %{country_name: "Aruba", alpha2: "AW", alpha3: "ABW", numeric: "533"},
     %{country_name: "Åland Islands", alpha2: "AX", alpha3: "ALA", numeric: "248"},
     %{country_name: "Azerbaijan", alpha2: "AZ", alpha3: "AZE", numeric: "031"},
@@ -65,9 +65,9 @@ defmodule Flagpack.Helpers do
     %{country_name: "Belarus", alpha2: "BY", alpha3: "BLR", numeric: "112"},
     %{country_name: "Belize", alpha2: "BZ", alpha3: "BLZ", numeric: "084"},
     %{country_name: "Canada", alpha2: "CA", alpha3: "CAN", numeric: "124"},
-    %{country_name: "Cocos Islands", alpha2: "CC", alpha3: "CCK", numeric: "166"},
+    %{country_name: "Cocos (Keeling) Islands", alpha2: "CC", alpha3: "CCK", numeric: "166"},
     %{
-      country_name: "Democratis Republic of Congo",
+      country_name: "Democratic Republic of the Congo",
       alpha2: "CD",
       alpha3: "COD",
       numeric: "180"
@@ -81,7 +81,7 @@ defmodule Flagpack.Helpers do
     %{country_name: "Congo", alpha2: "CG", alpha3: "COG", numeric: "178"},
     %{country_name: "Switzerland", alpha2: "CH", alpha3: "CHE", numeric: "756"},
     %{country_name: "Côte d'Ivoire", alpha2: "CI", alpha3: "CIV", numeric: "384"},
-    %{country_name: "Cook Island", alpha2: "CK", alpha3: "COK", numeric: "184"},
+    %{country_name: "Cook Islands", alpha2: "CK", alpha3: "COK", numeric: "184"},
     %{country_name: "Chile", alpha2: "CL", alpha3: "CHL", numeric: "152"},
     %{country_name: "Cameroon", alpha2: "CM", alpha3: "CMR", numeric: "120"},
     %{country_name: "China", alpha2: "CN", alpha3: "CHN", numeric: "156"},
@@ -140,16 +140,16 @@ defmodule Flagpack.Helpers do
       alpha3: "FSM",
       numeric: "583"
     },
-    %{country_name: "Faroe Island", alpha2: "FO", alpha3: "FRO", numeric: "234"},
+    %{country_name: "Faroe Islands", alpha2: "FO", alpha3: "FRO", numeric: "234"},
     %{country_name: "France", alpha2: "FR", alpha3: "FRA", numeric: "250"},
     %{country_name: "Gabon", alpha2: "GA", alpha3: "GAB", numeric: "266"},
     %{country_name: "England", alpha2: "GB-ENG"},
     %{country_name: "Scotland", alpha2: "GB-SCT"},
     %{
       country_name: "United Kingdom",
-      alpha2: "GB-UKM",
+      alpha2: "GB",
       alpha3: "GBR",
-      numeric: "836"
+      numeric: "826"
     },
     %{country_name: "Wales", alpha2: "GB-WLS"},
     %{country_name: "Northern Ireland", alpha2: "GB-NIR"},
@@ -217,7 +217,7 @@ defmodule Flagpack.Helpers do
     %{country_name: "Comoros", alpha2: "KM", alpha3: "COM", numeric: "174"},
     %{
       country_name: "Saint Kitts and Nevis",
-      alpha2: "KN-SK",
+      alpha2: "KN",
       alpha3: "KNA",
       numeric: "659"
     },
@@ -258,7 +258,7 @@ defmodule Flagpack.Helpers do
     %{country_name: "Latvia", alpha2: "LV", alpha3: "LVA", numeric: "428"},
     %{country_name: "Libya", alpha2: "LY", alpha3: "LBY", numeric: "434"},
     %{country_name: "Morocco", alpha2: "MA", alpha3: "MAR", numeric: "504"},
-    %{country_name: "Monaco", alpha2: "MC", alpha3: "MCO ", numeric: "492"},
+    %{country_name: "Monaco", alpha2: "MC", alpha3: "MCO", numeric: "492"},
     %{
       country_name: "Moldova (the Republic of)",
       alpha2: "MD",
@@ -321,7 +321,7 @@ defmodule Flagpack.Helpers do
     %{country_name: "Panama", alpha2: "PA", alpha3: "PAN", numeric: "591"},
     %{country_name: "Peru", alpha2: "PE", alpha3: "PER", numeric: "604"},
     %{
-      country_name: "French Polyesia",
+      country_name: "French Polynesia",
       alpha2: "PF",
       alpha3: "PYF",
       numeric: "258"
@@ -381,7 +381,7 @@ defmodule Flagpack.Helpers do
     %{country_name: "Sweden", alpha2: "SE", alpha3: "SWE", numeric: "752"},
     %{country_name: "Singapore", alpha2: "SG", alpha3: "SGP", numeric: "702"},
     %{
-      country_name: "Saint Helena, Ascension Island, Traistan da Cunha",
+      country_name: "Saint Helena, Ascension Island, Tristan da Cunha",
       alpha2: "SH",
       alpha3: "SHN",
       numeric: "654"
@@ -511,17 +511,22 @@ defmodule Flagpack.Helpers do
   ]
 
   @doc """
-  Finds a country by its alpha2 or alpha3 code.
+  Returns the English name for a known flag code, or `nil` for invalid input.
   """
-  def country_name_by_alpha(alpha) do
-    alpha = String.upcase(alpha)
+  def country_name_by_alpha(alpha) when is_binary(alpha) do
+    code =
+      case alpha |> String.trim() |> String.upcase() do
+        "GB-UKM" -> "GB"
+        "KN-SK" -> "KN"
+        other -> other
+      end
 
-    Enum.find(@country_codes, &(get_alpha2(&1) == alpha or get_alpha3(&1) == alpha))
-    |> Map.get(:country_name)
+    Enum.find_value(@country_codes, fn country ->
+      if code == country.alpha2 or code == Map.get(country, :alpha3), do: country.country_name
+    end)
   end
 
-  defp get_alpha2(country), do: Map.get(country, :alpha2, "")
-  defp get_alpha3(country), do: Map.get(country, :alpha3, "")
+  def country_name_by_alpha(_), do: nil
 
   @doc """
   Finds all `id` attributes in an SVG and adds an `@id` suffix to ensure that multiple instances
