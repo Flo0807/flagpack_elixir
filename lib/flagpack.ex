@@ -2,19 +2,15 @@ defmodule Flagpack do
   @moduledoc """
   Provides 4x3 country flags as `Phoenix.Component`. Based on [flagpack.xyz](https://flagpack.xyz/).
 
-  Each component accepts an optional class attribute in order to be able to add extra classes to the component.
-
   ## Usage
 
-      <Flagpack.usa />
-      <Flagpack.usa id="my-flag" />
-      <Flagpack.usa class="size-5" />
+      <Flagpack.de />
+      <Flagpack.deu id="germany" />
+      <Flagpack.flag code={@country_code} fallback={:globe} />
 
-  You may use the `Flagpack.flag/1` function and pass a flag name.
-
-      <Flagpack.flag name={:usa} />
-      <Flagpack.flag name={:usa} id="my-flag" />
-      <Flagpack.flag name={:usa} class="size-5" />
+  Use `fetch/1` to resolve identifiers and `all/0` to discover available flags.
+  Alpha-2 components and the original alpha-3 functions share the same SVG.
+  `flag/1` accepts strings, atoms and numeric ISO codes.
   """
   use Phoenix.Component
 
@@ -26,24 +22,51 @@ defmodule Flagpack do
     """
 
   attr :class, :string, default: nil, required: false, doc: "Additional CSS classes to apply to the outer div element."
-  attr :name, :any, required: true, doc: "An ISO code, component name or special flag identifier."
+  attr :code, :any, default: nil, doc: "ISO code, regional code or special identifier."
+  attr :name, :any, default: nil, doc: "Legacy alternative to code."
+  attr :fallback, :atom, values: [:raise, :empty, :globe], default: :raise, doc: "How to handle unknown flags."
 
   @doc """
-  Renders a flag by the given name. Accepts atoms, strings and numeric ISO codes.
-  Unknown names raise `ArgumentError`.
+  Renders a flag using a string, atom or numeric identifier.
 
-  ## Examples
+  Pass either `code` or the legacy `name`. Unknown identifiers raise
+  `ArgumentError` by default. Choose `:empty` or `:globe` for optional data.
 
+      <Flagpack.flag code="DE" />
+      <Flagpack.flag code={@country_code} fallback={:globe} />
       <Flagpack.flag name={:usa} />
-      <Flagpack.flag name={:usa} id="my-flag" />
-      <Flagpack.flag name={:usa} class="size-5" />
   """
   def flag(assigns) do
-    case fetch(assigns.name) do
+    if not is_nil(assigns.code) and not is_nil(assigns.name) do
+      raise ArgumentError, "pass either code or name to Flagpack.flag/1"
+    end
+
+    code = if is_nil(assigns.code), do: assigns.name, else: assigns.code
+
+    case fetch(code) do
       {:ok, %{component: component}} -> apply(__MODULE__, component, [assigns])
-      :error -> raise ArgumentError, "unknown flag: #{inspect(assigns.name)}"
+      :error -> fallback(assigns, code)
     end
   end
+
+  defp fallback(%{fallback: :raise}, code), do: raise(ArgumentError, "unknown flag: #{inspect(code)}")
+  defp fallback(%{fallback: :empty} = assigns, _code), do: ~H""
+
+  defp fallback(%{fallback: :globe} = assigns, _code) do
+    assigns = assign(assigns, :id, assigns.id || unique_id())
+
+    ~H"""
+    <div id={@id} class={@class}>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 32 24" stroke="currentColor">
+        <circle cx="16" cy="12" r="10" />
+        <ellipse cx="16" cy="12" rx="4" ry="10" />
+        <path d="M6 12h20M8 6h16M8 18h16" />
+      </svg>
+    </div>
+    """
+  end
+
+  defp fallback(_, _), do: raise(ArgumentError, "fallback must be :raise, :empty or :globe")
 
   @doc """
   Renders the Aruba flag.

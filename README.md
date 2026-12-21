@@ -22,24 +22,24 @@ end
 
 ## Usage
 
-Each component accepts an optional class attribute in order to be able to add extra classes to the component.
+Use an alpha-2 component for a fixed flag or pass a code from your data
+directly to `Flagpack.flag/1`. No atom conversion is needed.
 
-```eex
-<Flagpack.usa />
-<Flagpack.usa id="my-flag" />
-<Flagpack.usa class="size-5" />
-```
-
-Pass a string, atom or numeric ISO code directly to `Flagpack.flag/1`.
-Only known flags are dispatched. Unknown values raise `ArgumentError`.
-Use `Flagpack.available?/1` to check optional input before rendering.
-
-```eex
-<Flagpack.flag name={@country_code} />
+```heex
+<Flagpack.de />
+<Flagpack.usa id="my-flag" class="size-5" />
+<Flagpack.flag code="DE" />
+<Flagpack.flag code="deu" />
+<Flagpack.flag code="276" />
+<Flagpack.flag code={@country_code} fallback={:globe} />
+<Flagpack.flag code={@optional_code} fallback={:empty} />
 <Flagpack.flag name={:usa} />
-<Flagpack.flag name={:usa} id="my-flag" />
-<Flagpack.flag name={:usa} class="size-5" />
 ```
+
+Pass either `code` or the original `name` attribute. Both accept the same
+identifiers. The default `fallback={:raise}` raises `ArgumentError` on
+missing or unknown flags. Choose `:globe` for a neutral globe or `:empty`
+to render nothing. Set a stable, unique `id` for each instance in lists.
 
 For additional information and list of all flags see [the docs](https://hexdocs.pm/flagpack/Flagpack.html).
 
