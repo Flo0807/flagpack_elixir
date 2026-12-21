@@ -43,6 +43,28 @@ to render nothing. Set a stable, unique `id` for each instance in lists.
 
 For additional information and list of all flags see [the docs](https://hexdocs.pm/flagpack/Flagpack.html).
 
+## Styling and accessibility
+
+Flags are decorative by default. When the flag conveys information, provide
+a localized `label` or `title`. A title creates an SVG `<title>` with a
+unique ID. A label takes precedence as the accessible name. Use `decorative`
+when adjacent text already conveys the same information.
+
+```heex
+<Flagpack.de size={24} rounded border shadow label="Germany" />
+<Flagpack.eu title="European Union" shape={:circle} size={:md} />
+<Flagpack.flag code={@country_code} shape={:square} wrapper={false} data-testid="flag" />
+<Flagpack.us decorative /> United States
+```
+
+- `size` is the width in pixels or a preset (`:sm` 1.5rem, `:md` 2rem, `:lg` 3rem).
+  Omit it to control the size with CSS.
+- `shape` defaults to `:rect` (4:3). Squares and circles crop the edges of
+  the artwork. All styles work without a CSS framework.
+- The outer `div` receives `id`, `class` and global attributes such as `data-*`
+  and `phx-*`. Set `wrapper={false}` to place them directly on the SVG.
+  ARIA attributes and `role` always target the SVG.
+
 ## Naming
 
 Use lower-case ISO alpha-2 components such as `<Flagpack.de />` or
