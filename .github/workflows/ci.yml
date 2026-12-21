@@ -41,6 +41,9 @@ jobs:
       - name: Compile
         run: mix compile --warnings-as-errors --force
 
+      - name: Check generated flag components
+        run: mix build --check
+
       - name: Check Formatting
         run: mix format --check-formatted
 

@@ -45,3 +45,10 @@ For additional information and list of all flags see [the docs](https://hexdocs.
 The name of a function for a flag is the country's three letter code (ISO 3166-1 alpha-3) in lowercase. You may search for flags here https://flagpack.xyz/docs/flag-index/.
 
 For Andorra we use the country's two letter code (ISO 3166-1 alpha-2) `ad`, because we are not able to name the function `and`.
+
+## Contributing
+
+Edit the SVGs in `assets/flags` or the template in `assets/flagpack.eex`.
+Run `mix build` with the project's pinned development dependencies and commit
+the updated `lib/flagpack.ex`. Use `mix build --check` to detect stale output
+without modifying files. Run `mix test` to exercise the generated components.
