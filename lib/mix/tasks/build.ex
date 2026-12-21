@@ -40,5 +40,7 @@ defmodule Mix.Tasks.Build do
       |> String.trim()
 
     %{func: func, alpha: alpha, svg: svg}
+  rescue
+    error in ArgumentError -> Mix.raise("#{path}: #{Exception.message(error)}")
   end
 end

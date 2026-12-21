@@ -18,6 +18,12 @@ defmodule FlagpackTest do
       assert Enum.any?(LazyHTML.query(svg, "path"))
       ids = LazyHTML.attribute(LazyHTML.query(doc, "[id]"), "id")
       assert ids == Enum.uniq(ids)
+      assert html =~ ~s|viewBox="0 0 32 24"|
+
+      for [_, target] <- Regex.scan(~r/url\(#([^"]+)\)"/, html) do
+        assert target in ids
+        assert String.ends_with?(target, "_flag")
+      end
     end
   end
 
