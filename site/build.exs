@@ -21,6 +21,7 @@ guide = File.read!(Path.join(__DIR__, "guide.html")) |> String.replace("{{versio
 catalog = JSON.encode!(%{version: version, flags: Enum.map(entries, &Map.from_struct/1)})
 
 File.rm_rf!(output)
+File.mkdir_p!(Path.dirname(output))
 File.cp_r!(source, output)
 File.mkdir_p!(Path.join(output, "flags"))
 
