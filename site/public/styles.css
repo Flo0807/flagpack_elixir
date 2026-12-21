@@ -1779,3 +1779,23 @@ noscript a:hover {
     width: 100%;
   }
 }
+
+.legal {
+  max-width: 720px;
+  padding-block: clamp(32px, 6vw, 72px) 80px;
+  overflow-wrap: anywhere;
+}
+.legal address {
+  padding: 22px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-style: normal;
+  line-height: 1.65;
+}
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-top: 14px;
+}

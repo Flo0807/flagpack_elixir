@@ -12,7 +12,9 @@ from urllib.parse import unquote, urljoin, urlparse
 
 
 SITE_ROOT = "https://flo0807.github.io/flagpack_elixir/"
-PAGE_PATHS = ("", "docs/", "playground/", "reference/")
+DOC_PATHS = ("", "docs/", "playground/", "reference/")
+LEGAL_PATHS = ("legal-notice/", "privacy-policy/")
+PAGE_PATHS = DOC_PATHS + LEGAL_PATHS
 PAGE_FILES = tuple(f"{path}index.html" for path in PAGE_PATHS)
 
 
@@ -27,6 +29,8 @@ class Document(HTMLParser):
         self.og_url = ""
         self.h1: list[str] = []
         self.links: list[str] = []
+        self.footer_links: list[str] = []
+        self._in_footer = False
         self.ids: set[str] = set()
         self.rows: set[str] = set()
         self.images: set[str] = set()
@@ -40,6 +44,10 @@ class Document(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = {key.lower(): value or "" for key, value in attrs}
+        if tag == "footer":
+            self._in_footer = True
+        if self._in_footer and tag == "a" and values.get("href"):
+            self.footer_links.append(values["href"])
         if element_id := values.get("id"):
             require(element_id not in self.ids, f"duplicate id {element_id}")
             self.ids.add(element_id)
@@ -74,6 +82,8 @@ class Document(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         tag = tag.lower()
+        if tag == "footer":
+            self._in_footer = False
         if tag == "title" and self._title:
             self.title = " ".join("".join(self._text).split())
             self._title = False
@@ -170,6 +180,9 @@ def check_page_metadata(pages: dict[str, tuple[Path, Document]]) -> None:
 def check_links(root: Path, pages: dict[str, tuple[Path, Document]]) -> None:
     require((root / "social.png").is_file(), "missing social preview")
     for source, (_, document) in pages.items():
+        footer_urls = {urljoin(page_url(source), link) for link in document.footer_links}
+        for legal_path in LEGAL_PATHS:
+            require(page_url(legal_path) in footer_urls, f"{source} misses footer link to {legal_path}")
         for href in document.links:
             if href.startswith(SITE_ROOT):
                 href = urlparse(href).path
@@ -236,7 +249,7 @@ def check_llms(root: Path) -> None:
     require(file.is_file(), "missing llms.txt")
     content = file.read_text(encoding="utf-8")
     require("Flagpack" in content and "Elixir" in content, "llms.txt has no project summary")
-    for path in PAGE_PATHS:
+    for path in DOC_PATHS:
         require(page_url(path) in content, f"llms.txt misses {page_url(path)}")
 
 

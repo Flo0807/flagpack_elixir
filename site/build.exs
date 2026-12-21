@@ -54,6 +54,7 @@ defmodule Site do
       count: length(entries),
       version: version,
       iso_count: Enum.count(entries, &(&1.kind == :iso)),
+      contact: File.read!(Path.join(__DIR__, "templates/contact.html")),
       inputs: File.read!(Path.join(__DIR__, "templates/inputs.html")),
       globe: File.read!(Path.join(__DIR__, "templates/globe.html"))
     }
@@ -66,7 +67,11 @@ defmodule Site do
       {"playground", "WebPage", "Flagpack playground – Style SVG flags in HEEx",
        "Try Flagpack shapes, sizes, borders, shadows and fallbacks in a live Phoenix flag preview. Copy the generated HEEx into your template."},
       {"reference", "CollectionPage", "Flagpack reference – ISO country codes and HEEx components",
-       "Find alpha-2, alpha-3 and numeric ISO codes, regional identifiers and HEEx component names for all #{assigns.count} flags. Download the catalog as JSON."}
+       "Find alpha-2, alpha-3 and numeric ISO codes, regional identifiers and HEEx component names for all #{assigns.count} flags. Download the catalog as JSON."},
+      {"legal-notice", "WebPage", "Legal Notice – Flagpack for Elixir",
+       "Find the site operator, editorial contact and contact details for the Flagpack for Elixir documentation."},
+      {"privacy-policy", "WebPage", "Privacy Policy – Flagpack for Elixir",
+       "Learn how the Flagpack documentation uses GitHub Pages, handles playground inputs and remembers your theme, and how to exercise your privacy rights."}
     ]
 
     urls =

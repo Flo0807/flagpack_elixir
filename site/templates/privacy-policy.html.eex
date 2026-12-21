@@ -1,0 +1,77 @@
+  <main id="privacy-policy" class="wrap legal">
+    <article>
+      <p class="eyebrow" lang="de">Datenschutzerklärung</p>
+      <h1>Privacy Policy</h1>
+      <p>Last updated <time datetime="2026-12-21">21 December 2026</time></p>
+      <p>You can browse the Flagpack for Elixir documentation without an account.
+        The site uses no analytics or advertising scripts and sets no tracking cookies.
+        The fonts, scripts and flag images are served with the site.</p>
+
+      <section id="controller" class="guide-section">
+        <h2>Who is responsible for your data?</h2>
+        <p>Florian Arens is the controller for this website under the General Data Protection Regulation (GDPR).</p>
+        <%= @contact %>
+      </section>
+
+      <section id="hosting" class="guide-section">
+        <h2>Hosting on GitHub Pages</h2>
+        <p>When you open a page or load a flag, your browser sends GitHub your IP address,
+          the requested URL and technical information such as your browser type.
+          GitHub logs visitor IP addresses for security, including when you are signed out.
+          These requests are necessary to deliver the site.</p>
+        <p>I use GitHub Pages to make the documentation reliably available and protect it
+          against abuse. These are my legitimate interests under Article 6(1)(f) GDPR.
+          GitHub determines how long it keeps its logs based on the purposes of
+          processing and applicable legal obligations.</p>
+        <p>GitHub, Inc. and its service providers may process data in the United States
+          and other countries outside the European Economic Area. GitHub describes its
+          participation in the EU–US Data Privacy Framework and its use of standard
+          contractual clauses for applicable transfers in the
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.
+          See also <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a>.</p>
+      </section>
+
+      <section id="browser" class="guide-section">
+        <h2>What happens in your browser?</h2>
+        <p><strong>Theme.</strong> When you select light or dark mode, the site saves
+          your choice under <code>flagpack-theme</code> in your browser’s local storage.
+          The site reads it on later visits to restore your chosen appearance. You can
+          change the setting or clear the site’s data in your browser to remove it.</p>
+        <p><strong>Search and playground.</strong> Your browser filters flags and generates
+          HEEx examples locally. Previewing a flag can load its SVG from GitHub Pages.
+          Links between the playground and the guide can include the flag code and fallback
+          in the URL. Query parameters are sent to the host and may appear in browser history.
+          Use flag identifiers only and keep personal information out of these fields.</p>
+        <p><strong>Clipboard.</strong> Copy buttons write the selected example to your clipboard
+          when you activate them. The site does not read your clipboard.</p>
+        <p><strong>External links.</strong> If you follow a link to another website, such as Hex
+          or GitHub, that site receives your request and applies its own privacy policy.</p>
+      </section>
+
+      <section id="contact" class="guide-section">
+        <h2>When you get in touch</h2>
+        <p>If you email or call me, I use the contact details and information you provide
+          to respond to your request. Providing these details is voluntary. Without a way
+          to reach you, I may be unable to reply. Email or telephone providers process
+          the communication as part of delivering it.</p>
+        <p>My legitimate interest is answering questions about the project
+          (Article 6(1)(f) GDPR). I keep correspondence only as long as needed to
+          handle the inquiry or meet applicable legal retention obligations.</p>
+      </section>
+
+      <section id="rights" class="guide-section">
+        <h2>Your rights</h2>
+        <p>You can contact me using the <a href="#controller">details above</a> to request
+          access to your personal data, correction, erasure or restriction of processing.
+          Where the legal conditions are met, you may also request data portability.</p>
+        <p class="note"><strong>Right to object.</strong> Under Article 21 GDPR, you can object
+          at any time to processing based on legitimate interests for reasons relating to your
+          particular situation. I will stop that processing unless I can demonstrate overriding
+          compelling grounds or need the data for legal claims.</p>
+        <p>You can lodge a complaint with a data protection authority, including one where
+          you live, work or believe an infringement occurred. In Schleswig-Holstein you can
+          contact the <span lang="de">Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein</span>
+          at <a href="mailto:mail@datenschutzzentrum.de">mail@datenschutzzentrum.de</a>.</p>
+      </section>
+    </article>
+  </main>

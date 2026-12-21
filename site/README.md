@@ -1,10 +1,15 @@
 # Flagpack documentation
 
-The build renders four HTML pages from the EEx templates in `site/templates/`.
+The build renders six HTML pages from the EEx templates in `site/templates/`.
 Edit the guide in `docs.html.eex` and the shared styles and scripts in
 `site/public/`. The builder reads the package version from `mix.exs`, loads
 the Elixir catalog and checks the SVG filenames against it. Fonts and their
 licenses ship with the site.
+
+The [legal notice](templates/legal-notice.html.eex) and
+[privacy policy](templates/privacy-policy.html.eex) share the operator’s
+[contact details](templates/contact.html). Review the policy and its date
+when changing hosting, browser storage or data collection.
 
 ## Local development
 

@@ -27,7 +27,7 @@
   <link rel="preload" href="<%= @root %>fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="<%= @root %>styles.css">
   <script>try { if (localStorage.getItem('flagpack-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
-  <%= if @page != "reference" do %><script defer src="<%= @root %>catalog.js"></script><% end %>
+  <%= if @page in ["gallery", "docs", "playground"] do %><script defer src="<%= @root %>catalog.js"></script><% end %>
   <script defer src="<%= @root %>app.js"></script>
 </head>
 <body data-root="<%= @root %>">
@@ -70,6 +70,8 @@
     <a href="https://hexdocs.pm/flagpack/<%= @version %>/Flagpack.html">HexDocs</a>
     <a href="<%= @root %>LICENSE.txt">MIT License</a>
     <a href="https://github.com/Flo0807/flagpack_elixir">GitHub <svg><use href="#i-external"/></svg></a>
+    <a href="<%= @root %>legal-notice/">Legal Notice</a>
+    <a href="<%= @root %>privacy-policy/">Privacy Policy</a>
   </footer>
   <div id="toast" role="status"></div>
 </body>
