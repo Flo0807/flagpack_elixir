@@ -18,3 +18,67 @@
   source checkout. [#265](https://github.com/Flo0807/flagpack_elixir/pull/265)
 
 [Full changelog](https://github.com/Flo0807/flagpack_elixir/compare/0.6.0...0.6.1)
+
+## 0.6.0 (2025-10-03)
+
+- Add an optional `id` to flag components. Each instance gets a unique ID
+  when none is provided. Internal SVG IDs use this suffix so repeated flags
+  can share a page without collisions. [#173](https://github.com/Flo0807/flagpack_elixir/pull/173)
+- Update ExDoc to 0.38.4. [#165](https://github.com/Flo0807/flagpack_elixir/pull/165)
+
+[Release notes](https://github.com/Flo0807/flagpack_elixir/releases/tag/0.6.0)
+
+## 0.5.2 (2025-02-05)
+
+- Test the package against multiple Phoenix LiveView versions. [#93](https://github.com/Flo0807/flagpack_elixir/pull/93)
+- Update the ExDoc requirement to `~> 0.37.0`. [#104](https://github.com/Flo0807/flagpack_elixir/pull/104)
+
+[Release notes](https://github.com/Flo0807/flagpack_elixir/releases/tag/0.5.2)
+
+## 0.5.1 (2024-12-29)
+
+- Update the ExDoc requirement to `~> 0.36.0`. [#91](https://github.com/Flo0807/flagpack_elixir/pull/91)
+
+[Release notes](https://github.com/Flo0807/flagpack_elixir/releases/tag/0.5.1)
+
+## 0.5.0 (2024-12-07)
+
+- Correct country names. Thanks to [@kianmeng](https://github.com/kianmeng)
+  for the fix in [#59](https://github.com/Flo0807/flagpack_elixir/pull/59).
+- Allow Phoenix LiveView 0.18.0 and later. [#85](https://github.com/Flo0807/flagpack_elixir/pull/85)
+
+[Release notes](https://github.com/Flo0807/flagpack_elixir/releases/tag/0.5.0)
+
+## 0.4.1 (2024-02-03)
+
+- Document `Flagpack.flag/1` with examples and clarify the `name` attribute.
+
+[Release notes](https://github.com/Flo0807/flagpack_elixir/releases/tag/0.4.1)
+
+## 0.4.0 (2024-02-03)
+
+- Require Elixir 1.16 or later in the 1.x series.
+- Rename the Helpers module to `Flagpack.Helpers`.
+- Change the generator template extension from `.exs` to `.eex` to fix a syntax error.
+
+[Release notes](https://github.com/Flo0807/flagpack_elixir/releases/tag/0.4.0)
+
+## 0.3.0 (2023-09-28)
+
+- Update the Phoenix LiveView requirement to `~> 0.20.0`.
+
+[Hex package](https://hex.pm/packages/flagpack/0.3.0)
+
+## 0.2.0 (2023-08-19)
+
+- Update the Phoenix LiveView requirement to `~> 0.19.3` and the ExDoc
+  requirement to `~> 0.30.2`.
+
+[Hex package](https://hex.pm/packages/flagpack/0.2.0)
+
+## 0.1.0 (2023-01-05)
+
+- Release 251 inline SVG flags as 4:3 Phoenix components. Render a flag
+  directly or by name with `Flagpack.flag/1` and pass optional CSS classes.
+
+[Hex package](https://hex.pm/packages/flagpack/0.1.0)
