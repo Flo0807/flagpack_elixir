@@ -12124,7 +12124,9 @@ defmodule Flagpack do
             </mask>
             <g mask={"url(#SHN_svg__e_#{@id})"}>
               <path fill="#2E42A5" d="M24 18h6v2h-6z" />
-              <g filter={"url(#SHN_svg__f_#{@id})"}><path fill="#FDFF00" d="M20 8h12v6H20z" /></g>
+              <g filter={"url(#SHN_svg__f_#{@id})"}>
+                <path fill="#FDFF00" d="M20 8h12v6H20z" />
+              </g>
               <path
                 fill="#F7FCFF"
                 stroke="#272727"
