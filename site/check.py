@@ -9,9 +9,10 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
+from urllib.robotparser import RobotFileParser
 
 
-SITE_ROOT = "https://flo0807.github.io/flagpack_elixir/"
+SITE_ROOT = "https://flagpack.dev/"
 DOC_PATHS = ("", "docs/", "playground/", "reference/")
 LEGAL_PATHS = ("legal-notice/", "privacy-policy/")
 PAGE_PATHS = DOC_PATHS + LEGAL_PATHS
@@ -197,6 +198,16 @@ def check_links(root: Path, pages: dict[str, tuple[Path, Document]]) -> None:
                 require(fragment in pages[target][1].ids, f"{source} has missing fragment {href}")
 
 
+def check_robots(root: Path) -> None:
+    robots = root / "robots.txt"
+    require(robots.is_file(), "missing robots.txt")
+    rules = RobotFileParser()
+    rules.parse(robots.read_text(encoding="utf-8").splitlines())
+    require(rules.site_maps() == [page_url("sitemap.xml")], "robots.txt must advertise the canonical sitemap")
+    for path in PAGE_PATHS:
+        require(rules.can_fetch("*", page_url(path)), f"robots.txt blocks {page_url(path)}")
+
+
 def check_sitemap(root: Path) -> None:
     sitemap = root / "sitemap.xml"
     require(sitemap.is_file(), "missing sitemap.xml")
@@ -260,9 +271,10 @@ def main() -> None:
     check_page_metadata(pages)
     check_links(root, pages)
     check_sitemap(root)
+    check_robots(root)
     check_catalog(root, pages)
     check_llms(root)
-    print(f"Validated {len(pages)} pages, sitemap, catalog and llms.txt in {root}")
+    print(f"Validated {len(pages)} pages, robots.txt, sitemap, catalog and llms.txt in {root}")
 
 
 if __name__ == "__main__":

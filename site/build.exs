@@ -3,7 +3,7 @@ Code.require_file("../lib/flagpack/country.ex", __DIR__)
 Code.require_file("../lib/flagpack/catalog.ex", __DIR__)
 
 defmodule Site do
-  @base "https://flo0807.github.io/flagpack_elixir/"
+  @base "https://flagpack.dev/"
   @repository "https://github.com/Flo0807/flagpack_elixir"
 
   def escape(text) do
@@ -94,6 +94,7 @@ defmodule Site do
       "</urlset>\n"
     ])
 
+    File.write!(Path.join(output, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: #{@base}sitemap.xml\n")
     File.write!(Path.join(output, "llms.txt"), template("llms.txt", assigns))
   end
 end

@@ -28,22 +28,24 @@ Use Python 3.10 or later for the offline checks.
 
 ## Search and reference data
 
-Keep links and asset paths relative so navigation works under
-`/flagpack_elixir/`. Directory URLs identify each page. Fragments select
+Keep links and asset paths relative for local previews and production.
+Directory URLs identify each page. Fragments select
 sections, reference rows and interactive previews. The gallery and code
 reference include the entire catalog in HTML even when JavaScript is off.
 
-The builder generates `sitemap.xml`, a short Markdown index in `llms.txt`
+The builder generates `robots.txt`, `sitemap.xml`, a Markdown index in `llms.txt`
 and a versioned snapshot in `catalog.json`. These files, the canonical URLs,
 social previews and JSON-LD use the production URL from `site/build.exs`.
 If the site moves, update that URL, the expected base in `site/check.py`
-and the README links together. The project lives below the host root, so
-a project-level `robots.txt` cannot configure crawling for this site.
+and the README links together.
 
 ## GitHub Pages
 
 In **Settings → Pages → Build and deployment**, select **GitHub Actions**
-as the source before the first deployment.
+as the source. Set the custom domain to `flagpack.dev` in the same settings
+and enforce HTTPS. GitHub Pages redirects `www.flagpack.dev` to the apex
+when both DNS records point to Pages. Keep GitHub’s domain verification TXT
+record in DNS. This Actions deployment does not need a repository CNAME file.
 
 The [Documentation workflow](../.github/workflows/pages.yml) builds the site,
 validates the generated HTML, checks JavaScript and uploads a Pages artifact
@@ -52,7 +54,7 @@ It runs after a successful build on qualifying pushes to `main` or a manual
 run on `main`. To redeploy, choose **Actions → Documentation → Run workflow**
 and select `main`.
 
-After deployment, check the [gallery](https://flo0807.github.io/flagpack_elixir/),
-[playground](https://flo0807.github.io/flagpack_elixir/playground/#EU),
-[guide](https://flo0807.github.io/flagpack_elixir/docs/) and
-[reference](https://flo0807.github.io/flagpack_elixir/reference/#de).
+After deployment, check the [gallery](https://flagpack.dev/),
+[playground](https://flagpack.dev/playground/#EU),
+[guide](https://flagpack.dev/docs/) and
+[reference](https://flagpack.dev/reference/#de).
