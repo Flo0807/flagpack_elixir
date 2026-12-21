@@ -113,6 +113,7 @@ defmodule Flagpack.Helpers do
       alpha3: "DOM",
       numeric: "214"
     },
+    %{country_name: "Algeria", alpha2: "DZ", alpha3: "DZA", numeric: "012"},
     %{country_name: "Ecuador", alpha2: "EC", alpha3: "ECU", numeric: "218"},
     %{country_name: "Estonia", alpha2: "EE", alpha3: "EST", numeric: "233"},
     %{country_name: "Egypt", alpha2: "EG", alpha3: "EGY", numeric: "818"},
@@ -503,6 +504,7 @@ defmodule Flagpack.Helpers do
     },
     %{country_name: "Samoa", alpha2: "WS", alpha3: "WSM", numeric: "882"},
     %{country_name: "Yemen", alpha2: "YE", alpha3: "YEM", numeric: "887"},
+    %{country_name: "Mayotte", alpha2: "YT", alpha3: "MYT", numeric: "175"},
     %{country_name: "South Africa", alpha2: "ZA", alpha3: "ZAF", numeric: "710"},
     %{country_name: "Zambia", alpha2: "ZM", alpha3: "ZMB", numeric: "894"},
     %{country_name: "Zimbabwe", alpha2: "ZW", alpha3: "ZWE", numeric: "716"},

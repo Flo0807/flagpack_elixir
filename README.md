@@ -46,6 +46,24 @@ The name of a function for a flag is the country's three letter code (ISO 3166-1
 
 For Andorra we use the country's two letter code (ISO 3166-1 alpha-2) `ad`, because we are not able to name the function `and`.
 
+## Coverage
+
+The collection includes 248 ISO 3166-1 entries, the EU and rainbow flags,
+and regional flags. For the Caribbean Netherlands, choose the relevant
+island explicitly. The aggregate codes `BQ`, `BES` and `535` do not select
+one island on behalf of the others.
+
+```heex
+<Flagpack.eu />
+<Flagpack.rainbow />
+<Flagpack.bq_bo /> <%!-- Bonaire --%>
+<Flagpack.bq_sa /> <%!-- Saba --%>
+<Flagpack.bq_se /> <%!-- Sint Eustatius --%>
+```
+
+See the [asset notes](https://github.com/Flo0807/flagpack_elixir/blob/main/assets/README.md)
+for the source revision and import instructions.
+
 ## Contributing
 
 Edit the SVGs in `assets/flags` or the template in `assets/flagpack.eex`.
