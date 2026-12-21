@@ -7,7 +7,14 @@ defmodule Mix.Tasks.Build do
   @impl true
   def run(args) do
     flags = Path.wildcard("assets/flags/*.svg") |> Enum.map(&flag/1)
-    if flags == [], do: Mix.raise("No flags found in assets/flags")
+    assets = Enum.map(flags, & &1.alpha)
+    catalog = Enum.map(Flagpack.Catalog.all(), & &1.asset)
+
+    if Enum.sort(assets) != Enum.sort(catalog) do
+      Mix.raise(
+        "Flag catalog mismatch. Missing SVGs: #{inspect(catalog -- assets)}. Unknown SVGs: #{inspect(assets -- catalog)}"
+      )
+    end
 
     {format, _opts} = Mix.Tasks.Format.formatter_for_file(@target)
     source = EEx.eval_file("assets/flagpack.eex", assigns: [flags: flags]) |> format.()
