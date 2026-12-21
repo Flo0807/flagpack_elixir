@@ -30,9 +30,12 @@ Each component accepts an optional class attribute in order to be able to add ex
 <Flagpack.usa class="size-5" />
 ```
 
-You may use the `Flagpack.flag/1` function and pass a flag name. This can be useful when you want to generate the flag name dynamically.
+Pass a string, atom or numeric ISO code directly to `Flagpack.flag/1`.
+Only known flags are dispatched. Unknown values raise `ArgumentError`.
+Use `Flagpack.available?/1` to check optional input before rendering.
 
 ```eex
+<Flagpack.flag name={@country_code} />
 <Flagpack.flag name={:usa} />
 <Flagpack.flag name={:usa} id="my-flag" />
 <Flagpack.flag name={:usa} class="size-5" />
