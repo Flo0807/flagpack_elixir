@@ -13,7 +13,7 @@ with [`scripts/import_flagpack_assets.sh`](../scripts/import_flagpack_assets.sh)
 
 The following files are sourced from that revision:
 
-`CCK.svg`, `CIV.svg`, `HRV.svg`, `KOR.svg`, `NZL.svg`, `PRK.svg`, `VGB.svg`,
+`CCK.svg`, `CIV.svg`, `HRV.svg`, `KOR.svg`, `NZL.svg`, `PRK.svg`,
 `VIR.svg`, `ERI.svg`, `DZA.svg`, `MMR.svg`, `MYT.svg`, `CXR.svg`, and `TKL.svg`.
 
 `SYR.svg`, `EU.svg`, and `RAINBOW.svg` are original Flagpack vectors. SYR depicts
@@ -30,3 +30,7 @@ repository [`LICENSE`](../LICENSE).
 Run `scripts/import_flagpack_assets.sh` from the checkout, review the SVG
 changes and run `mix build` and `mix test` before committing. The script
 stages all downloads before replacing any tracked artwork.
+
+`VGB.svg` keeps the coat of arms from the original Flagpack drawing.
+The pinned upstream version omits it. Four invalid mask references were
+removed from the original artwork.
