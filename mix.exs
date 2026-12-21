@@ -5,6 +5,7 @@ end
 defmodule Flagpack.MixProject do
   use Mix.Project
 
+  @version "0.6.1"
   @source_url "https://github.com/Flo0807/flagpack_elixir"
 
   defp description do
@@ -26,7 +27,7 @@ defmodule Flagpack.MixProject do
   def project do
     [
       app: :flagpack,
-      version: "0.6.0",
+      version: @version,
       elixir: "~> 1.16",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
@@ -57,8 +58,9 @@ defmodule Flagpack.MixProject do
   defp docs do
     [
       main: "Flagpack",
-      source_ref: "main",
-      source_url_pattern: "#{@source_url}/blob/main/%{path}#L%{line}"
+      extras: ["CHANGELOG.md"],
+      source_ref: @version,
+      source_url_pattern: "#{@source_url}/blob/#{@version}/%{path}#L%{line}"
     ]
   end
 
