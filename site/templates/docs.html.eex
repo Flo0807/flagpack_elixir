@@ -1,0 +1,263 @@
+  <main id="docs" class="wrap">
+    <aside><nav aria-label="Documentation sections"><strong>On this page</strong>
+      <a href="#overview">Overview</a><a href="#installation">Installation</a><a href="#components">Components</a><a href="#styling">Styling</a><a href="#dynamic">Dynamic flags</a><a href="#metadata">Metadata</a><a href="#accessibility">Accessibility</a><a href="#faq">FAQ</a>
+    </nav></aside>
+    <article><h1>Documentation</h1>
+<section id="overview" class="guide-section guide-intro">
+  <p class="eyebrow">Flagpack for Elixir</p>
+  <h2>SVG flags for Phoenix and Phoenix LiveView</h2>
+  <p>
+    Flagpack is an Elixir package that renders <strong><%= @count %> inline SVG flags</strong>
+    as Phoenix function components. The catalog contains <%= @iso_count %> ISO 3166-1 country
+    entries plus regional and special flags such as the European Union and
+    rainbow flags. It works during server-side rendering and LiveView updates,
+    with no client-side JavaScript required by the package.
+  </p>
+  <p>
+    This guide covers Flagpack <strong><%= @version %></strong>. Install the
+    <a href="https://hex.pm/packages/flagpack">Flagpack Hex package</a>, browse
+    the <a href="https://hexdocs.pm/flagpack/<%= @version %>/Flagpack.html">versioned API documentation</a>,
+    or read the <a href="https://github.com/Flo0807/flagpack_elixir/blob/<%= @version %>/CHANGELOG.md">release changelog</a>.
+    Use the <a href="../">flag gallery</a> or <a href="../reference/">code reference</a> to find a component and the
+    <a href="../playground/">playground</a> to try its attributes.
+  </p>
+  <ul>
+    <li>Fixed components use preferred lower-case alpha-2 names such as <code>Flagpack.de</code>.</li>
+    <li><code>Flagpack.flag/1</code> accepts alpha-2, alpha-3, numeric, regional and special codes.</li>
+    <li>All flags use 4:3 artwork by default and support size, shape and accessibility options.</li>
+  </ul>
+</section>
+
+<section id="installation" class="guide-section">
+  <p class="eyebrow">Start here</p>
+  <h2>Install Flagpack</h2>
+  <p>
+    Add Flagpack to the dependency list in <code>mix.exs</code>.
+  </p>
+  <pre tabindex="0"><code class="language-elixir">defp deps do
+  [
+    {:flagpack, "~&gt; <%= @version %>"}
+  ]
+end</code></pre>
+  <p>
+    Fetch dependencies with <code>mix deps.get</code>. The package works in
+    LiveView templates and in server-rendered views because each component
+    returns ordinary HTML.
+  </p>
+  <p>In your HEEx template, choose a flag from the <a href="../">gallery</a>.
+    Set the width in pixels with <code>size</code>.</p>
+  <div class="rendered"><img src="../flags/DEU.svg" width="64" height="48" alt="Germany"></div>
+  <pre tabindex="0"><code class="language-heex">&lt;Flagpack.de size={64} /&gt;</code></pre>
+</section>
+
+<section id="components" class="guide-section">
+  <p class="eyebrow">Fixed flags</p>
+  <h2>Choose a component by name</h2>
+  <p>
+    Alpha-2 component names are the preferred spelling for fixed flags. The
+    original alpha-3 functions remain available for existing applications. IDs
+    are useful when the same flag appears more than once because they also scope
+    internal SVG references. Classes are applied to the wrapper element, so you
+    can size and align the SVG with normal CSS.
+  </p>
+  <pre tabindex="0"><code class="language-heex">&lt;div class="country-pill"&gt;
+  &lt;Flagpack.de id="billing-country" class="country-pill__flag" /&gt;
+  &lt;span&gt;Germany&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;Flagpack.deu id="legacy-germany" /&gt;
+&lt;Flagpack.gb_sct id="scotland" /&gt;</code></pre>
+  <pre tabindex="0"><code class="language-css">.country-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.country-pill__flag &gt; svg {
+  width: 2rem;
+  height: auto;
+}</code></pre>
+  <p>
+    Regional names use underscores in component calls. Special entries include
+    <code>Flagpack.eu</code> and <code>Flagpack.rainbow</code>. The three
+    Caribbean Netherlands islands are exposed as <code>bq_bo</code>,
+    <code>bq_sa</code> and <code>bq_se</code>.
+  </p>
+</section>
+
+<section id="styling" class="guide-section">
+  <p class="eyebrow">Appearance</p>
+  <h2>Size and shape your flags</h2>
+  <p>Pass a positive pixel width or choose <code>:sm</code> (1.5rem),
+    <code>:md</code> (2rem) or <code>:lg</code> (3rem). Omit <code>size</code>
+    to let your CSS set the width. The same options work on a fixed flag,
+    a dynamic flag and the globe fallback.</p>
+  <pre tabindex="0"><code class="language-heex">&lt;Flagpack.de size={:md} rounded border shadow /&gt;
+&lt;Flagpack.eu shape={:circle} size={48} title="European Union" /&gt;
+&lt;Flagpack.flag code={@code} fallback={:globe} shape={:square} size={:lg} /&gt;</code></pre>
+  <p>The default <code>:rect</code> shape preserves the 4:3 artwork.
+    <code>:square</code> and <code>:circle</code> crop the sides equally.
+    Check off-center emblems in the <a href="../playground/#CA">playground</a>.
+    Circles clip the outer shadow. Use <code>rounded</code> on rectangles or
+    squares to soften just the corners.</p>
+  <p>By default, the outer <code>div</code> receives the ID, CSS class and
+    global attributes. Set <code>wrapper={false}</code> to put them on the
+    SVG itself. ARIA attributes and <code>role</code> always target the SVG.</p>
+  <pre tabindex="0"><code class="language-heex">&lt;Flagpack.jp wrapper={false} size={32} class="flag" data-testid="country" /&gt;</code></pre>
+</section>
+
+<section id="dynamic" class="guide-section">
+  <p class="eyebrow">Data-driven rendering</p>
+  <h2>Render a flag from application data</h2>
+  <p>
+    Use <code>Flagpack.flag/1</code> when the identifier comes from a form,
+    database or API response. The <code>code</code> attribute accepts alpha-2,
+    alpha-3, numeric, regional and special identifiers. Strings are trimmed and
+    matched without regard to case. Integers are padded to three digits for
+    numeric lookups.
+  </p>
+  <div class="play">
+    <%= @inputs %>
+    <div class="rendered" role="status">
+      <img alt="" width="64" height="48" id="live-flag" src="../flags/JPN.svg">
+      <%= @globe %>
+      <span id="live-label">Japan</span>
+    </div>
+    <pre tabindex="0"><code class="language-heex" id="live-code">&lt;Flagpack.flag code="JP" fallback={:globe} /&gt;</code></pre>
+  </div>
+  <p>Customize this example in the <a id="try-styles" href="../playground/">flag playground</a>.</p>
+  <p>For a value that changes at runtime, bind the code to a LiveView assign.</p>
+  <pre tabindex="0"><code class="language-heex">&lt;Flagpack.flag code={@country_code} id={"country-#{@user.id}"} /&gt;
+&lt;Flagpack.flag code="deu" /&gt;
+&lt;Flagpack.flag code={276} /&gt;
+&lt;Flagpack.flag code="GB-SCT" /&gt;
+&lt;Flagpack.flag code="EU" /&gt;</code></pre>
+  <p>
+    <code>name</code> is the backwards-compatible spelling for callers that
+    already use it. Pass either <code>code</code> or <code>name</code> in one
+    call. Unknown values raise <code>ArgumentError</code> by default. Choose a
+    fallback when an empty value is expected.
+  </p>
+  <pre tabindex="0"><code class="language-heex">&lt;Flagpack.flag code={@country_code} fallback={:globe} /&gt;
+&lt;Flagpack.flag code={@optional_country} fallback={:empty} /&gt;
+&lt;Flagpack.flag name={:usa} /&gt;</code></pre>
+  <ul>
+    <li><code>:raise</code> keeps missing data visible during development.</li>
+    <li><code>:globe</code> renders a neutral globe for optional data.</li>
+    <li><code>:empty</code> renders no markup when the flag should be omitted.</li>
+  </ul>
+  <p class="note">
+    Keep IDs stable for flags rendered in lists. The generated default ID is
+    safe for ordinary use, while a data-backed ID gives a stable DOM target for
+    tests, CSS and client-side behavior.
+  </p>
+</section>
+
+<section id="metadata" class="guide-section">
+  <p class="eyebrow">Catalog API</p>
+  <h2>Inspect and convert country codes</h2>
+  <p>
+    The catalog is available through the <code>Flagpack</code> module. A
+    successful lookup returns a <code>Flagpack.Country</code> struct with the
+    display name, preferred component, artwork asset and ISO fields.
+  </p>
+  <pre tabindex="0"><code class="language-elixir">{:ok, country} = Flagpack.fetch("DE")
+
+country.name       # "Germany"
+country.component  # :de
+country.asset      # "DEU"
+country.alpha2     # "DE"
+country.alpha3     # "DEU"
+country.numeric    # "276"
+
+Flagpack.available?("EU") # true
+Flagpack.fetch("ZZ")      # :error</code></pre>
+  <p>
+    Use the conversion helpers at system boundaries when an external service
+    uses a different ISO format. Unknown values and non-country entries return
+    <code>nil</code> from conversions.
+  </p>
+  <pre tabindex="0"><code class="language-elixir">Flagpack.to_alpha2("DEU") # "DE"
+Flagpack.to_alpha3("276") # "DEU"
+Flagpack.to_alpha2("EU")  # nil
+Flagpack.codes(:alpha2)    # all ISO alpha-2 codes
+Flagpack.codes(:alpha3)    # all ISO alpha-3 codes
+Flagpack.codes(:numeric)   # all ISO numeric codes
+
+for flag &lt;- Flagpack.all() do
+  {flag.name, flag.component}
+end</code></pre>
+  <p>
+    <code>Flagpack.all/0</code> includes the ISO catalog, regional flags and
+    special flags. The aggregate Caribbean Netherlands codes
+    <code>BQ</code>, <code>BES</code> and <code>535</code> are intentionally not
+    mapped to one island. Select the island you want explicitly.
+  </p>
+</section>
+
+<section id="accessibility" class="guide-section">
+  <p class="eyebrow">Inclusive defaults</p>
+  <h2>Label flags for screen readers</h2>
+  <p>Flags without an accessible name are decorative by default. When nearby
+    text already names the country, use <code>decorative</code> to hide the
+    image from screen readers. When the flag stands alone, give it a localized
+    <code>label</code> or <code>title</code>.</p>
+  <pre tabindex="0"><code class="language-heex">&lt;div class="country-pill"&gt;
+  &lt;Flagpack.de decorative size={:sm} /&gt;
+  &lt;span&gt;Germany&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;Flagpack.jp label="Japan" size={:md} /&gt;
+&lt;Flagpack.eu title="European Union" size={:md} /&gt;</code></pre>
+  <p>A title creates an SVG <code>&lt;title&gt;</code> with a unique ID.
+    If you supply both attributes, the label sets the accessible name.</p>
+  <p>For a language selector, show the language name. A single flag can
+    represent many languages, and a language can span many countries.</p>
+</section>
+
+<section id="faq" class="guide-section">
+  <p class="eyebrow">Common questions</p>
+  <h2>Flagpack Elixir FAQ</h2>
+  <h3 id="javascript">Does Flagpack require JavaScript at runtime?</h3>
+  <p>
+    No. Flagpack returns ordinary Phoenix HTML with inline SVG paths. The package
+    does not ship a browser runtime, and its components can render in SSR and
+    Phoenix LiveView templates. This documentation site adds JavaScript for its
+    gallery and playground, which is separate from the package.
+  </p>
+  <h3 id="country-codes">Which country code formats does <code>Flagpack.flag/1</code> accept?</h3>
+  <p>
+    Pass an alpha-2 code such as <code>"DE"</code>, an alpha-3 code such as
+    <code>"DEU"</code>, an ISO numeric code such as <code>276</code>, or a
+    regional or special identifier such as <code>"GB-SCT"</code> and
+    <code>"EU"</code>. Strings are trimmed and case-insensitive. Unknown values
+    raise <code>ArgumentError</code> by default. Use <code>:globe</code> or
+    <code>:empty</code> as the fallback for optional data.
+  </p>
+  <h3 id="flag-count">How many flags are included?</h3>
+  <p>
+    Flagpack <%= @version %> includes <%= @count %> renderable entries. There are <%= @iso_count %> ISO
+    3166-1 country entries, alongside regional flags and special entries such as
+    EU and RAINBOW. The three Caribbean Netherlands island flags are separate,
+    so <code>BQ</code>, <code>BES</code> and <code>535</code> do not select one
+    island implicitly.
+  </p>
+  <h3 id="accessible-flags">How do I make a flag accessible?</h3>
+  <p>
+    Flags without an accessible name are decorative by default. Use
+    <code>label</code> or <code>title</code> when a flag communicates information
+    by itself. Use <code>decorative</code> when nearby text already names the
+    country. A visible country name remains the clearest label for a country row.
+  </p>
+  <h3 id="styling-options">Can I style a flag without a CSS framework?</h3>
+  <p>
+    Yes. Set <code>size</code> to a positive pixel width or to <code>:sm</code>,
+    <code>:md</code> or <code>:lg</code>. Add <code>rounded</code>,
+    <code>border</code>, <code>shadow</code> or a <code>shape</code> of
+    <code>:rect</code>, <code>:square</code> or <code>:circle</code>. Use
+    <code>wrapper={false}</code> when the attributes must be placed directly on
+    the SVG. See the <a href="#styling">styling guide</a> for examples.
+  </p>
+</section>
+    </article>
+  </main>

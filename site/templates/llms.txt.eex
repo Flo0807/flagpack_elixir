@@ -1,0 +1,22 @@
+# Flagpack for Elixir
+
+> Flagpack <%= @version %> renders <%= @count %> inline SVG flags as Phoenix and LiveView function components. The package requires no browser JavaScript.
+
+Add `{:flagpack, "~> <%= @version %>"}` to `mix.exs` and run `mix deps.get`.
+In HEEx, use `<Flagpack.de />` for Germany or `<Flagpack.flag code={@country_code} fallback={:globe} />` for runtime data.
+The <%= @iso_count %> ISO 3166-1 entries accept alpha-2, alpha-3 and numeric codes. Regional and special flags have separate identifiers.
+
+## Documentation
+
+- [Installation and HEEx examples](<%= @base %>docs/): Components, fallbacks, styling, accessibility and metadata.
+- [Flag code reference](<%= @base %>reference/): Every supported identifier and corresponding HEEx component.
+- [Flag gallery](<%= @base %>): Browse by country or code.
+- [Playground](<%= @base %>playground/): Preview sizing, shapes and styling options.
+- [Machine-readable catalog](<%= @base %>catalog.json): Package version and flag records. Numeric codes are strings with leading zeroes.
+
+## Package sources
+
+- [Flagpack API](https://hexdocs.pm/flagpack/<%= @version %>/Flagpack.html)
+- [Hex package](https://hex.pm/packages/flagpack)
+- [Source code](https://github.com/Flo0807/flagpack_elixir/tree/<%= @version %>)
+- [Changelog](https://github.com/Flo0807/flagpack_elixir/blob/<%= @version %>/CHANGELOG.md)

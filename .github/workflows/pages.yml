@@ -1,0 +1,75 @@
+name: Documentation
+
+on:
+  pull_request:
+    paths:
+      - "site/**"
+      - "assets/flags/**"
+      - "lib/flagpack/**"
+      - "mix.exs"
+      - "LICENSE"
+      - ".tool-versions"
+      - ".github/workflows/pages.yml"
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "assets/flags/**"
+      - "lib/flagpack/**"
+      - "mix.exs"
+      - "LICENSE"
+      - ".tool-versions"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        with:
+          version-file: .tool-versions
+          version-type: strict
+          install-hex: false
+          install-rebar: false
+
+      - name: Build the site and validate flag assets
+        run: elixir site/build.exs
+
+      - name: Check static pages, metadata, links and catalog
+        run: python3 site/check.py
+
+      - name: Check JavaScript
+        run: |
+          node --check tmp/pages/catalog.js
+          node --check tmp/pages/app.js
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: tmp/pages
+          include-hidden-files: true
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

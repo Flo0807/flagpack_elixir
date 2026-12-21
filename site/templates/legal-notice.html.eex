@@ -1,0 +1,18 @@
+  <main id="legal-notice" class="wrap legal">
+    <article>
+      <p class="eyebrow" lang="de">Impressum</p>
+      <h1>Legal Notice</h1>
+      <section class="guide-section">
+        <h2>Site operator and contact</h2>
+        <p>Florian Arens operates the Flagpack for Elixir documentation site.</p>
+        <%= @contact %>
+      </section>
+      <section class="guide-section">
+        <h2>Editorial responsibility</h2>
+        <p>Florian Arens is responsible for the editorial content of this site.
+          You can reach him at the address above.</p>
+        <p>For information about how this site handles personal data, read the
+          <a href="../privacy-policy/">Privacy Policy</a>.</p>
+      </section>
+    </article>
+  </main>

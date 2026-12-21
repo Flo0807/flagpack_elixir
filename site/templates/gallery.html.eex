@@ -1,0 +1,77 @@
+  <main id="gallery">
+    <section class="hero">
+      <div class="wrap intro">
+        <div class="intro-text">
+          <h1>Flags for <span>Phoenix</span></h1>
+          <p>Explore <span id="total"><%= @count %></span> SVG flags for Elixir and Phoenix LiveView.<br class="wide"> Find a flag and copy its HEEx component.</p>
+          <div class="actions">
+            <a class="primary" href="docs/#installation">Get started <svg><use href="#i-arrow"/></svg></a>
+            <button type="button" class="install" id="install" title="Copy dependency"><code>{:flagpack, "~&gt; <%= @version %>"}</code><svg><use href="#i-copy"/></svg></button>
+          </div>
+        </div>
+        <img class="world" src="world.svg" alt="" width="600" height="320">
+      </div>
+    </section>
+    <section class="wrap collection" aria-label="Flag gallery">
+      <div class="toolbar" id="search-area">
+        <div class="search">
+          <svg><use href="#i-search"/></svg>
+          <input type="search" id="search" autocomplete="off" placeholder="Search by name or code…" aria-label="Search by country, region, or code" aria-keyshortcuts="/">
+          <kbd>/</kbd><button class="icon" aria-label="Clear search" id="clear" hidden><svg><use href="#i-close"/></svg></button>
+        </div>
+        <label class="filter">
+          <svg><use href="#i-filter"/></svg>
+          <select id="type" aria-label="Flag type">
+            <option value="all">All flags</option><option value="iso">Countries</option><option value="regional">Regions</option><option value="special">Special</option>
+          </select>
+          <svg><use href="#i-chevron"/></svg>
+        </label>
+        <div class="switch" role="group" aria-label="Gallery layout">
+          <button class="icon" id="grid" aria-label="Grid view" title="Grid view" aria-pressed="true"><svg><use href="#i-grid"/></svg></button>
+          <button class="icon" id="list" aria-label="List view" title="List view" aria-pressed="false"><svg><use href="#i-list"/></svg></button>
+        </div>
+      </div>
+      <p id="count" role="status" class="sr"></p>
+      <noscript>Choose a flag to see its codes and HEEx component in the <a href="reference/">flag reference</a>.</noscript>
+      <div id="flags">
+        <%= for flag <- @flags do %>
+          <div class="flag" data-component="<%= flag.component %>">
+            <a class="flag-main" href="reference/#<%= flag.component %>">
+              <img src="flags/<%= flag.asset %>.svg" alt="" width="72" height="54" loading="lazy">
+              <strong><%= Site.escape(flag.name) %></strong>
+              <small><%= if flag.alpha2 do %><span><%= flag.alpha2 %></span><% end %><span><%= flag.asset %></span><%= if flag.numeric do %><span class="numeric"><%= flag.numeric %></span><% end %></small>
+            </a>
+          </div>
+        <% end %>
+      </div>
+      <div class="empty" hidden><svg><use href="#i-search"/></svg><h2>No flags found</h2><p>Try a country name, an ISO code or a different flag type.</p><button class="primary" id="reset">Clear filters</button></div>
+      <button id="up" class="icon" title="Back to search" aria-label="Back to search" hidden><svg><use href="#i-arrow"/></svg></button>
+    </section>
+  </main>
+  <dialog aria-labelledby="name">
+    <div class="dialog-body">
+      <div class="preview">
+        <img alt="" id="preview-flag">
+        <button class="icon" id="close" type="button" aria-label="Close preview"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="detail">
+        <h2 id="name"></h2>
+        <dl id="codes"></dl>
+        <a id="customize" href="playground/"><svg><use href="#i-filter"/></svg>Style in playground<svg><use href="#i-arrow"/></svg></a>
+        <div class="modes" role="group" aria-label="HEEx usage">
+          <button aria-pressed="true" id="static">Component</button>
+          <button aria-pressed="false" id="dynamic-code">Dynamic</button>
+          <label id="code-format" hidden>
+            <select id="format" aria-label="Code format">
+              <option value="alpha2">Alpha-2</option><option value="alpha3">Alpha-3</option><option value="numeric">Numeric</option>
+            </select>
+          </label>
+        </div>
+        <pre tabindex="0"><code id="snippet"></code></pre>
+        <div class="bottom">
+          <a id="asset" download>Download SVG <svg><use href="#i-arrow"/></svg></a>
+          <button id="copy" class="primary"><svg><use href="#i-copy"/></svg>Copy HEEx</button>
+        </div>
+      </div>
+    </div>
+  </dialog>

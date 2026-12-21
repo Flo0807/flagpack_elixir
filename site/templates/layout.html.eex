@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= @title %></title>
+  <meta name="description" content="<%= @description %>">
+  <link rel="canonical" href="<%= @url %>">
+  <link rel="sitemap" type="application/xml" href="<%= @base %>sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flagpack">
+  <meta property="og:title" content="<%= @title %>">
+  <meta property="og:description" content="<%= @description %>">
+  <meta property="og:url" content="<%= @url %>">
+  <meta property="og:image" content="<%= @base %>social.png">
+  <meta property="og:image:alt" content="Flagpack — SVG flags for Elixir and Phoenix LiveView">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json"><%= @schema %></script>
+  <noscript><style>
+    #theme, .toolbar, .controls, .swatches, #copy-style, #example-input, #install svg {display:none}
+    .lab-layout {display:block}
+    #install {cursor:text;user-select:text}
+  </style></noscript>
+  <link rel="icon" href="<%= @root %>icon.svg" type="image/svg+xml">
+  <link rel="preload" href="<%= @root %>fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="<%= @root %>styles.css">
+  <script>try { if (localStorage.getItem('flagpack-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <%= if @page in ["gallery", "docs", "playground"] do %><script defer src="<%= @root %>catalog.js"></script><% end %>
+  <script defer src="<%= @root %>app.js"></script>
+</head>
+<body data-root="<%= @root %>">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v9a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3a9 9 0 1 0 9.9 10Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.36-3.9-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.03 1.78 2.71 1.27 3.37.98.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.46-2.3 1.2-3.11-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.79 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.08a4.48 4.48 0 0 1 1.2 3.11c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.14c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <a class="skip" href="#<%= @page %>">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a href="<%= @root %>" class="brand"><img src="<%= @root %>icon.svg" width="34" height="34" alt="">Flagpack</a>
+      <a class="version" href="https://github.com/Flo0807/flagpack_elixir/releases/tag/<%= @version %>" title="Release notes">v<%= @version %></a>
+      <nav aria-label="Main">
+        <a id="gallery-link" href="<%= @root %>"<%= if @page == "gallery", do: ~s( aria-current="page") %>>Gallery</a>
+        <a id="playground-link" href="<%= @root %>playground/"<%= if @page == "playground", do: ~s( aria-current="page") %>>Playground</a>
+        <a id="docs-link" href="<%= @root %>docs/"<%= if @page == "docs", do: ~s( aria-current="page") %>><span class="wide">Documentation</span><span class="narrow">Docs</span></a>
+        <a id="reference-link" href="<%= @root %>reference/"<%= if @page == "reference", do: ~s( aria-current="page") %>>Reference</a>
+      </nav>
+      <div class="tools">
+        <a class="icon" href="https://github.com/Flo0807/flagpack_elixir" aria-label="GitHub repository" title="GitHub repository"><svg><use href="#i-github"/></svg></a>
+        <button id="theme" class="icon" type="button" aria-label="Switch theme"><svg><use href="#i-moon"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <%= @content %>
+  <footer class="wrap">
+    <span>Flagpack for Elixir</span>
+    <a href="<%= @root %>reference/">Flag reference</a>
+    <a href="https://hexdocs.pm/flagpack/<%= @version %>/Flagpack.html">HexDocs</a>
+    <a href="<%= @root %>LICENSE.txt">MIT License</a>
+    <a href="https://github.com/Flo0807/flagpack_elixir">GitHub <svg><use href="#i-external"/></svg></a>
+    <a href="<%= @root %>legal-notice/">Legal Notice</a>
+    <a href="<%= @root %>privacy-policy/">Privacy Policy</a>
+  </footer>
+  <div id="toast" role="status"></div>
+</body>
+</html>

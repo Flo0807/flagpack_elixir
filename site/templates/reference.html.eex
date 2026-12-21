@@ -1,0 +1,27 @@
+  <main id="reference" class="wrap">
+    <h1>Flag code reference</h1>
+    <p class="lab-intro">
+      Flagpack <%= @version %> includes <%= @count %> flags. The <%= @iso_count %> ISO 3166-1 entries accept alpha-2, alpha-3 and three-digit numeric codes.
+      Regional and special flags use the identifiers shown in the Code column.
+      Use the <a href="../docs/#dynamic">dynamic component</a> for runtime values or open a HEEx example in the <a href="../playground/">playground</a>.
+    </p>
+    <p class="reference-links"><a href="../catalog.json" download>Download catalog (JSON)</a> · <a href="../docs/#metadata">Elixir metadata API</a> · <a href="../llms.txt">Project summary (llms.txt)</a></p>
+    <table>
+      <caption class="sr">Flagpack flags, identifiers and HEEx components</caption>
+      <thead><tr><th scope="col">Flag</th><th scope="col">Code</th><th scope="col">Alpha-3</th><th scope="col">Numeric</th><th scope="col">HEEx component</th></tr></thead>
+      <tbody>
+        <%= for flag <- @flags do %>
+          <tr id="<%= flag.component %>">
+            <th scope="row"><a href="#<%= flag.component %>"><img src="../flags/<%= flag.asset %>.svg" width="32" height="24" loading="lazy" alt=""><%= Site.escape(flag.name) %></a></th>
+            <td><%= flag.alpha2 || flag.asset %></td>
+            <%= if flag.alpha2 do %>
+              <td><%= flag.alpha3 %></td><td><%= flag.numeric %></td>
+            <% else %>
+              <td colspan="2"><%= String.capitalize(to_string(flag.kind)) %></td>
+            <% end %>
+            <td><a href="../playground/#<%= flag.alpha2 || flag.asset %>"><code>&lt;Flagpack.<%= flag.component %> /&gt;</code></a></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </main>
