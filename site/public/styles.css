@@ -152,7 +152,6 @@ pre {
 .brand,
 .bar nav,
 .tools,
-.hex,
 .actions,
 .primary,
 .toolbar,
@@ -213,10 +212,6 @@ footer a:hover,
   background: var(--accent);
   border-radius: 3px;
 }
-.hex {
-  gap: 4px;
-}
-.hex svg,
 footer svg {
   width: 15px;
   height: 15px;
@@ -465,6 +460,9 @@ option {
     background-color 0.18s;
 }
 .flag-main {
+  display: flex;
+  align-items: center;
+  text-align: center;
   width: 100%;
   height: 100%;
   flex-direction: column;
@@ -614,6 +612,7 @@ option {
   margin: 22px auto;
 }
 footer {
+  flex-wrap: wrap;
   padding: 26px 0 38px;
   gap: 22px;
   color: var(--muted);
@@ -916,7 +915,6 @@ article pre {
     width: 29px;
     height: 29px;
   }
-  .bar nav .hex,
   .version {
     display: none;
   }
@@ -1197,6 +1195,9 @@ article a,
 .rendered img {
   outline: 1px solid #14142912;
   outline-offset: -1px;
+}
+#docs #globe {
+  display: none;
 }
 #globe {
   width: 64px;
@@ -1567,7 +1568,7 @@ article a,
   .controls {
     padding: 18px;
   }
-  .bar nav .hex {
+  .bar nav #reference-link {
     display: none;
   }
 }
@@ -1673,5 +1674,108 @@ article a,
   }
   #playground .controls :is(input, button, select) {
     scroll-margin-top: calc(22vh + 112px);
+  }
+}
+
+#reference {
+  max-width: 1080px;
+  padding: 48px 0 64px;
+}
+#reference h1 {
+  font-size: clamp(32px, 4vw, 46px);
+}
+#reference .lab-intro {
+  max-width: 78ch;
+  margin-bottom: 12px;
+}
+.reference-links,
+#reference td,
+#reference th {
+  font-size: 14px;
+}
+.reference-links a,
+#reference td a,
+noscript a {
+  color: var(--accent);
+  font-weight: 550;
+}
+#reference a:hover,
+noscript a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#reference table {
+  width: 100%;
+  margin-top: 32px;
+  text-align: left;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+#reference thead {
+  background: var(--surface);
+  color: var(--muted);
+}
+#reference :is(th, td) {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+}
+#reference th {
+  font-weight: 600;
+}
+#reference th a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#reference th img {
+  flex: none;
+  border-radius: 3px;
+  outline: 1px solid var(--line);
+}
+#reference tr:target {
+  background: var(--tint);
+}
+#reference code {
+  white-space: nowrap;
+}
+#faq h3 {
+  font-size: 18px;
+  margin: 28px 0 0;
+  line-height: 1.4;
+}
+#faq h3 + p {
+  margin-top: 8px;
+}
+@media (max-width: 760px) {
+  #reference thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #reference tbody tr {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 14px 8px;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+  }
+  #reference tbody :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+  #reference tbody th {
+    width: 100%;
+  }
+  #reference td:last-child {
+    margin-left: auto;
+  }
+  footer {
+    gap: 12px 18px;
+  }
+  footer span {
+    width: 100%;
   }
 }

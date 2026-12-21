@@ -43,6 +43,9 @@ jobs:
       - name: Build the site and validate flag assets
         run: elixir site/build.exs
 
+      - name: Check static pages, metadata, links and catalog
+        run: python3 site/check.py
+
       - name: Check JavaScript
         run: |
           node --check tmp/pages/catalog.js

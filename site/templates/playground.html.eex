@@ -1,0 +1,67 @@
+  <main id="playground" class="wrap" tabindex="-1">
+    <h1>Flag playground</h1>
+    <p class="lab-intro">Choose a flag, adjust its style and copy the HEEx. <a href="../docs/#styling">Explore styling options</a></p>
+    <noscript>Enable JavaScript to customize this example. See the <a href="../docs/#styling">styling guide</a> for every option.</noscript>
+    <template id="fallback-art"><%= @globe %></template>
+    <div class="lab-layout">
+      <div class="controls">
+        <div class="control-head">
+          <h2>Customize</h2>
+          <button type="button" id="reset-styles">Reset styles</button>
+        </div>
+        <div id="lab-input"><%= @inputs %></div>
+        <div class="style-controls">
+          <fieldset>
+            <legend>Shape</legend>
+            <div class="segments">
+              <label><input type="radio" name="shape" value="rect" checked><svg><rect x="2" y="4" width="16" height="12" rx="1.5"/></svg>4:3</label>
+              <label><input type="radio" name="shape" value="square"><svg><rect x="3" y="3" width="14" height="14" rx="1.5"/></svg>Square</label>
+              <label><input type="radio" name="shape" value="circle"><svg><circle cx="10" cy="10" r="7.5"/></svg>Circle</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Size</legend>
+            <div class="segments">
+              <label><input type="radio" name="size" value="sm">:sm</label>
+              <label><input type="radio" name="size" value="md">:md</label>
+              <label><input type="radio" name="size" value="lg">:lg</label>
+              <label><input type="radio" name="size" value="px" checked>Custom</label>
+            </div>
+            <div id="custom-size">
+              <input type="range" min="1" max="240" value="128" aria-label="Width in pixels" id="width-slider">
+              <label><input type="number" min="1" value="128" id="pixels" required aria-label="Custom width in pixels">px</label>
+            </div>
+          </fieldset>
+          <div class="checks">
+            <label><input type="checkbox" id="rounded" checked>Rounded</label>
+            <label><input type="checkbox" id="border" checked>Border</label>
+            <label><input type="checkbox" id="shadow" checked>Shadow</label>
+            <label><input type="checkbox" id="wrapper" checked>Wrap in div</label>
+          </div>
+          <small id="shape-note">The original 4:3 artwork fits without cropping.</small>
+        </div>
+      </div>
+      <div class="lab-output">
+        <div class="canvas">
+          <div class="canvas-top">
+            <strong>Live preview</strong>
+            <div class="swatches" role="group" aria-label="Preview background">
+              <button data-bg="dots" aria-label="Dotted background" title="Dots" aria-pressed="true"></button>
+              <button data-bg="light" aria-label="Light background" title="Light" aria-pressed="false"></button>
+              <button data-bg="dark" aria-label="Dark background" title="Dark" aria-pressed="false"></button>
+            </div>
+          </div>
+          <div id="lab-stage" data-bg="dots"><div><img src="../flags/JPN.svg" width="128" height="96" alt="" style="border-radius: .375rem; border: 1px solid rgba(0,0,0,.16); box-shadow: 0 1px 3px rgba(0,0,0,.18)"></div></div>
+          <div class="canvas-caption" role="status"><strong id="lab-name">Japan</strong><span id="dimensions"></span></div>
+        </div>
+        <div class="output-code">
+          <div class="code-head"><strong>HEEx</strong><button class="primary" id="copy-style"><svg><use href="#i-copy"/></svg>Copy HEEx</button></div>
+          <pre tabindex="0"><code id="style-snippet">&lt;Flagpack.flag
+  code="JP" fallback={:globe}
+  shape={:rect} size={128}
+  rounded border shadow
+/&gt;</code></pre>
+        </div>
+      </div>
+    </div>
+  </main>
