@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.8.0 (2026-12-21)
+
+### New features
+
+- Style any flag or the globe fallback with `size`, `shape`, `rounded`,
+  `border` and `shadow`. Use a pixel width or the `:sm`, `:md` and `:lg`
+  presets. Square and circular shapes crop the artwork from the center.
+- Set `wrapper={false}` to render the SVG directly. The default 4:3 layout
+  and outer div remain in place. Global attributes such as `data-*` and
+  `phx-*` follow the wrapper, while `role` and ARIA attributes always
+  apply to the SVG.
+
+### Accessibility
+
+- Unlabelled flags now default to `aria-hidden="true"`. Give informative
+  flags a localized `label` or `title`. Use `decorative` when nearby text
+  already conveys the same information.
+  [#272](https://github.com/Flo0807/flagpack_elixir/pull/272)
+
+[Full changelog](https://github.com/Flo0807/flagpack_elixir/compare/0.7.0...0.8.0)
+
 ## 0.7.0 (2026-12-21)
 
 ### New features
