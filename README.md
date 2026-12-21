@@ -42,9 +42,30 @@ For additional information and list of all flags see [the docs](https://hexdocs.
 
 ## Naming
 
-The name of a function for a flag is the country's three letter code (ISO 3166-1 alpha-3) in lowercase. You may search for flags here https://flagpack.xyz/docs/flag-index/.
+Use lower-case ISO alpha-2 components such as `<Flagpack.de />` or
+`<Flagpack.us />`. Existing alpha-3 names such as `<Flagpack.deu />` and
+`<Flagpack.usa />` remain available. Andorra uses `<Flagpack.ad />`.
+Regional components replace hyphens with underscores, as in `<Flagpack.gb_sct />`.
 
-For Andorra we use the country's two letter code (ISO 3166-1 alpha-2) `ad`, because we are not able to name the function `and`.
+## Flag metadata
+
+```elixir
+{:ok, country} = Flagpack.fetch("DE")
+{country.name, country.component, country.alpha3, country.numeric}
+# {"Germany", :de, "DEU", "276"}
+
+Flagpack.all()              # All renderable flags, including regional and special entries
+Flagpack.codes(:alpha2)     # ISO codes only. Also accepts :alpha3 and :numeric
+Flagpack.available?("EU")   # true
+Flagpack.to_alpha3("DE")    # "DEU"
+Flagpack.to_alpha2("DEU")   # "DE"
+Flagpack.fetch("ZZ")        # :error
+```
+
+Lookups accept strings, atoms and numeric ISO codes. Strings are trimmed and
+matched case-insensitively. Code conversions return `nil` for unknown inputs
+or entries without the requested ISO code. Use `country.component` for a
+renderable function name and `country.asset` for the artwork identifier.
 
 ## Coverage
 

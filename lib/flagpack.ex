@@ -3618,7 +3618,7 @@ defmodule Flagpack do
   end
 
   @doc """
-  Renders the Czech Republic flag.
+  Renders the Czechia flag.
 
   ## Examples
 
@@ -14631,7 +14631,7 @@ defmodule Flagpack do
   end
 
   @doc """
-  Renders the Turkey flag.
+  Renders the Türkiye flag.
 
   ## Examples
 
@@ -15943,6 +15943,42 @@ defmodule Flagpack do
       </svg>
     </div>
     """
+  end
+
+  @doc "Lists all renderable flags, including regional and special entries."
+  defdelegate all(), to: Flagpack.Catalog
+
+  @doc """
+  Looks up a flag by its component, ISO code or special identifier.
+
+      iex> {:ok, flag} = Flagpack.fetch("DE")
+      iex> {flag.name, flag.alpha3, flag.numeric}
+      {"Germany", "DEU", "276"}
+      iex> Flagpack.fetch("ZZ")
+      :error
+  """
+  defdelegate fetch(code), to: Flagpack.Catalog
+
+  @doc "Returns whether the identifier has a renderable flag."
+  defdelegate available?(code), to: Flagpack.Catalog
+
+  @doc "Lists available ISO codes of type `:alpha2`, `:alpha3` or `:numeric`."
+  defdelegate codes(type), to: Flagpack.Catalog
+
+  @doc "Returns the ISO alpha-2 code, or `nil` for unknown or non-country flags."
+  defdelegate to_alpha2(code), to: Flagpack.Catalog
+
+  @doc "Returns the ISO alpha-3 code, or `nil` for unknown or non-country flags."
+  defdelegate to_alpha3(code), to: Flagpack.Catalog
+
+  # Generate aliases from the same catalog as the SVGs. This also handles
+  # reserved words such as `do` and `in` without introducing dynamic atoms.
+  for %{component: component, legacy_component: target, name: name} <- Flagpack.Catalog.all(),
+      component != target do
+    @doc "Renders the #{name} flag. Equivalent to `<Flagpack.#{target} />`."
+    attr :id, :string, default: nil
+    attr :class, :string, default: nil
+    def unquote(component)(assigns), do: unquote(target)(assigns)
   end
 
   @doc false

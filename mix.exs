@@ -15,7 +15,7 @@ defmodule Flagpack.MixProject do
 
   defp package do
     [
-      files: ["lib/*.ex", "mix.exs", "README*", "LICENSE*"],
+      files: ["lib/*.ex", "lib/flagpack/*.ex", "mix.exs", "README*", "LICENSE*"],
       maintainers: ["Florian Arens"],
       licenses: ["MIT"],
       links: %{"GitHub" => @source_url},
