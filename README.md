@@ -15,7 +15,7 @@ The package can be installed by adding `flagpack` to your list of dependencies i
 ```elixir
 def deps do
   [
-    {:flagpack, "~> 0.6.1"}
+    {:flagpack, "~> 0.7.0"}
   ]
 end
 ```
