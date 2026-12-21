@@ -38,6 +38,7 @@ defmodule Mix.Tasks.Build do
     svg =
       path
       |> File.read!()
+      |> artwork!()
       |> Flagpack.Helpers.templatize_ids()
       # Keep container boundaries readable when formatting minified SVGs.
       |> String.replace(~r{</?(?:svg|g|mask|defs|filter|linearGradient|radialGradient|clipPath)\b[^>]*>}, fn tag ->
@@ -49,5 +50,13 @@ defmodule Mix.Tasks.Build do
     %{func: func, alpha: alpha, svg: svg}
   rescue
     error in ArgumentError -> Mix.raise("#{path}: #{Exception.message(error)}")
+  end
+
+  # The shared component owns the SVG root. Never discard unknown root attributes.
+  defp artwork!(svg) do
+    case Regex.run(~r{\A<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 32 24">(.+)</svg>\s*\z}s, svg) do
+      [_, paths] -> paths
+      _ -> raise ArgumentError, "expected the standard 32×24 SVG root"
+    end
   end
 end

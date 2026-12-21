@@ -14,14 +14,10 @@ defmodule Flagpack do
   """
   use Phoenix.Component
 
-  attr :id, :string,
-    default: nil,
-    required: false,
-    doc: """
-    The ID for the outer div element and suffix for internal SVG IDs. When not provided, a unique ID will be generated.
-    """
+  alias Flagpack.Presentation
+  require Presentation
 
-  attr :class, :string, default: nil, required: false, doc: "Additional CSS classes to apply to the outer div element."
+  Presentation.attributes()
   attr :code, :any, default: nil, doc: "ISO code, regional code or special identifier."
   attr :name, :any, default: nil, doc: "Legacy alternative to code."
   attr :fallback, :atom, values: [:raise, :empty, :globe], default: :raise, doc: "How to handle unknown flags."
@@ -44,7 +40,7 @@ defmodule Flagpack do
     code = if is_nil(assigns.code), do: assigns.name, else: assigns.code
 
     case fetch(code) do
-      {:ok, %{component: component}} -> apply(__MODULE__, component, [assigns])
+      {:ok, %{component: component}} -> apply(__MODULE__, component, [Map.drop(assigns, [:name, :code, :fallback])])
       :error -> fallback(assigns, code)
     end
   end
@@ -55,15 +51,14 @@ defmodule Flagpack do
   defp fallback(%{fallback: :globe} = assigns, _code) do
     assigns = assign(assigns, :id, assigns.id || unique_id())
 
-    ~H"""
-    <div id={@id} class={@class}>
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 32 24" stroke="currentColor">
+    paths = ~H"""
+      <g stroke="currentColor">
         <circle cx="16" cy="12" r="10" />
         <ellipse cx="16" cy="12" rx="4" ry="10" />
         <path d="M6 12h20M8 6h16M8 18h16" />
-      </svg>
-    </div>
+      </g>
     """
+    Presentation.render(assigns, paths)
   end
 
   defp fallback(_, _), do: raise(ArgumentError, "fallback must be :raise, :empty or :globe")
@@ -78,23 +73,15 @@ defmodule Flagpack do
       <Flagpack.<%= func %> id="my-flag" />
       <Flagpack.<%= func %> class="size-5" />
   """
-  attr :id, :string,
-    default: nil,
-    required: false,
-    doc: """
-    The ID for the outer div element and suffix for internal SVG IDs. When not provided, a unique ID will be generated.
-    """
-
-  attr :class, :string, default: nil, required: false, doc: "Additional CSS classes to apply to the outer div element."
+  Presentation.attributes()
 
   def <%= func %>(assigns) do
     assigns = assign(assigns, :id, assigns.id || unique_id())
 
-    ~H"""
-    <div id={@id} class={@class}>
-      <%= svg %>
-    </div>
+    paths = ~H"""
+    <%= svg %>
     """
+    Presentation.render(assigns, paths)
   end
   <% end %>
 
@@ -129,8 +116,7 @@ defmodule Flagpack do
   for %{component: component, legacy_component: target, name: name} <- Flagpack.Catalog.all(),
       component != target do
     @doc "Renders the #{name} flag. Equivalent to `<Flagpack.#{target} />`."
-    attr :id, :string, default: nil
-    attr :class, :string, default: nil
+    Presentation.attributes()
     def unquote(component)(assigns), do: unquote(target)(assigns)
   end
 
