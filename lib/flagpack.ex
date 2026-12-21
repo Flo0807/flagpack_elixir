@@ -2680,7 +2680,7 @@ defmodule Flagpack do
   end
 
   @doc """
-  Renders the Cocos Islands flag.
+  Renders the Cocos (Keeling) Islands flag.
 
   ## Examples
 
@@ -2918,7 +2918,7 @@ defmodule Flagpack do
   end
 
   @doc """
-  Renders the Democratis Republic of Congo flag.
+  Renders the Democratic Republic of the Congo flag.
 
   ## Examples
 
@@ -3007,7 +3007,7 @@ defmodule Flagpack do
   end
 
   @doc """
-  Renders the Cook Island flag.
+  Renders the Cook Islands flag.
 
   ## Examples
 
@@ -4794,7 +4794,7 @@ defmodule Flagpack do
   end
 
   @doc """
-  Renders the Faroe Island flag.
+  Renders the Faroe Islands flag.
 
   ## Examples
 
@@ -8767,9 +8767,9 @@ defmodule Flagpack do
 
   ## Examples
 
-      <Flagpack.mco  />
-      <Flagpack.mco  id="my-flag" />
-      <Flagpack.mco  class="size-5" />
+      <Flagpack.mco />
+      <Flagpack.mco id="my-flag" />
+      <Flagpack.mco class="size-5" />
   """
   attr :id, :string,
     default: nil,
@@ -11441,7 +11441,7 @@ defmodule Flagpack do
   end
 
   @doc """
-  Renders the French Polyesia flag.
+  Renders the French Polynesia flag.
 
   ## Examples
 
@@ -12048,7 +12048,7 @@ defmodule Flagpack do
   end
 
   @doc """
-  Renders the Saint Helena, Ascension Island, Traistan da Cunha flag.
+  Renders the Saint Helena, Ascension Island, Tristan da Cunha flag.
 
   ## Examples
 
