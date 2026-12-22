@@ -2,9 +2,9 @@
     <article>
       <p class="eyebrow" lang="de">Datenschutzerklärung</p>
       <h1>Privacy Policy</h1>
-      <p>Last updated <time datetime="2026-12-21">21 December 2026</time></p>
+      <p>Last updated <time datetime="2026-12-22">22 December 2026</time></p>
       <p>You can browse the Flagpack for Elixir documentation without an account.
-        The site uses no analytics or advertising scripts and sets no tracking cookies.
+        We use <a href="#analytics">Plausible</a> to measure site usage without tracking cookies or advertising scripts.
         The fonts, scripts and flag images are served with the site.</p>
 
       <section id="controller" class="guide-section">
@@ -19,8 +19,8 @@
           the requested URL and technical information such as your browser type.
           GitHub logs visitor IP addresses for security, including when you are signed out.
           These requests are necessary to deliver the site.</p>
-        <p>I use GitHub Pages to make the documentation reliably available and protect it
-          against abuse. These are my legitimate interests under Article 6(1)(f) GDPR.
+        <p>We use GitHub Pages to make the documentation reliably available and protect it
+          against abuse. These are our legitimate interests under Article 6(1)(f) GDPR.
           GitHub determines how long it keeps its logs based on the purposes of
           processing and applicable legal obligations.</p>
         <p>GitHub, Inc. and its service providers may process data in the United States
@@ -29,6 +29,23 @@
           contractual clauses for applicable transfers in the
           <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.
           See also <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a>.</p>
+      </section>
+
+      <section id="analytics" class="guide-section">
+        <h2>Usage statistics</h2>
+        <p>We run Plausible Analytics on servers hosted by Hetzner Online GmbH.
+          We count page views, searches, flag previews, playground changes and clicks on
+          selected links and buttons, such as copy and download buttons. Our legitimate interest
+          is to understand how people use the documentation so we can improve it
+          (Article 6(1)(f) GDPR).</p>
+        <p>Statistics include page paths, recognized flag codes, search outcomes and preset
+          action labels. We do not send free text, clipboard contents, query strings, URL fragments
+          or referrers to Plausible. The site skips analytics when your browser signals Do Not
+          Track or Global Privacy Control.</p>
+        <p>Plausible uses your IP address and browser information to estimate location,
+          identify device type and distinguish visitors with a daily changing identifier.
+          The analytics database stores neither the original IP address nor the full user agent.
+          We keep statistics for long-term comparisons until the site closes or we delete them earlier.</p>
       </section>
 
       <section id="browser" class="guide-section">
@@ -50,23 +67,23 @@
 
       <section id="contact" class="guide-section">
         <h2>When you get in touch</h2>
-        <p>If you email or call me, I use the contact details and information you provide
+        <p>If you email or call us, we use the contact details and information you provide
           to respond to your request. Providing these details is voluntary. Without a way
-          to reach you, I may be unable to reply. Email or telephone providers process
+          to reach you, we may be unable to reply. Email or telephone providers process
           the communication as part of delivering it.</p>
-        <p>My legitimate interest is answering questions about the project
-          (Article 6(1)(f) GDPR). I keep correspondence only as long as needed to
+        <p>Our legitimate interest is answering questions about the project
+          (Article 6(1)(f) GDPR). We keep correspondence only as long as needed to
           handle the inquiry or meet applicable legal retention obligations.</p>
       </section>
 
       <section id="rights" class="guide-section">
         <h2>Your rights</h2>
-        <p>You can contact me using the <a href="#controller">details above</a> to request
+        <p>You can contact us using the <a href="#controller">details above</a> to request
           access to your personal data, correction, erasure or restriction of processing.
           Where the legal conditions are met, you may also request data portability.</p>
         <p class="note"><strong>Right to object.</strong> Under Article 21 GDPR, you can object
           at any time to processing based on legitimate interests for reasons relating to your
-          particular situation. I will stop that processing unless I can demonstrate overriding
+          particular situation. We will stop that processing unless we can demonstrate overriding
           compelling grounds or need the data for legal claims.</p>
         <p>You can lodge a complaint with a data protection authority, including one where
           you live, work or believe an infringement occurred. In Schleswig-Holstein you can

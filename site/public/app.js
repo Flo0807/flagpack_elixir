@@ -105,6 +105,11 @@ function initExample() {
   if (["globe", "empty", "raise"].includes(params.get("fallback"))) fallback.value = params.get("fallback");
 
   const renderStyles = lab && initStyles(updateExample);
+  let currentFlag;
+  if (lab) {
+    // Count committed changes, not each keystroke or slider movement.
+    lab.addEventListener("change", (event) => window.flagpackStats?.playground(currentFlag, event.target));
+  }
   function updateExample() {
     const value = example.value.trim();
     const valid = /^[a-zA-Z0-9_-]*$/.test(value);
@@ -115,6 +120,7 @@ function initExample() {
     const message = valid ? match?.name || messages[fallback.value] : example.validationMessage;
 
     if (lab) {
+      currentFlag = match;
       const styling = $(".lab-intro a");
       styling.href = valid
         ? "../docs/?code=" + value + "&fallback=" + fallback.value + "#styling"
@@ -139,6 +145,7 @@ function initExample() {
     sample.onclick = () => {
       example.value = sample.textContent;
       updateExample();
+      if (lab) window.flagpackStats?.playground(currentFlag, example);
     };
   }
   updateExample();
@@ -249,6 +256,7 @@ function initGallery() {
       returnFocus = open;
       history.pushState({ fromGallery: true }, "", "#flag/" + flag.component);
       preview(flag);
+      window.flagpackStats?.preview(flag);
     };
     item.append(copyButton(component(flag), "Copy " + flag.name + " HEEx"));
     return item;
@@ -272,6 +280,7 @@ function initGallery() {
     return { flag, codes, name: normalize(flag.name), node: enhanceCard(gallery.children[index], flag) };
   });
 
+  let searchMatch;
   function updateGallery() {
     let query = normalize(input.value);
     if (/^\d{1,3}$/.test(query)) query = query.padStart(3, "0");
@@ -285,10 +294,14 @@ function initGallery() {
           : entry.name.includes(query) || entry.codes.some((code) => code.includes(query))
             ? 2
             : 3;
-      if (rank < 3) matches.push({ rank, node: entry.node });
+      if (rank < 3) matches.push({ rank, entry });
     }
     matches.sort((a, b) => a.rank - b.rank);
-    gallery.replaceChildren(...matches.map((match) => match.node));
+    const first = matches[0];
+    searchMatch = matches.length === 1 || first?.rank === 0 || first?.entry.name === query
+      ? first.entry.flag
+      : undefined;
+    gallery.replaceChildren(...matches.map((match) => match.entry.node));
     gallery.hidden = !matches.length;
     $(".empty").hidden = !!matches.length;
     $("#clear").hidden = !input.value;
@@ -297,6 +310,9 @@ function initGallery() {
     status.textContent = matches.length + (matches.length === 1 ? " flag" : " flags");
   }
   input.oninput = updateGallery;
+  input.onchange = () => {
+    if (input.value.trim()) window.flagpackStats?.search(searchMatch, gallery.childElementCount);
+  };
   filter.onchange = updateGallery;
   $("#clear").onclick = () => {
     input.value = "";

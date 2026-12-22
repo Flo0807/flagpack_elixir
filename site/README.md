@@ -19,12 +19,13 @@ module from Elixir 1.18 or later. Run these commands from the repository root.
 ```sh
 elixir site/build.exs
 python3 site/check.py
+node --test site/analytics.test.mjs
 python3 -m http.server 4180 --bind 127.0.0.1 --directory tmp/pages
 ```
 
 Open [the gallery](http://127.0.0.1:4180/) and run the build again after edits.
 The build replaces `tmp/pages/` and needs no Mix or npm dependencies.
-Use Python 3.10 or later for the offline checks.
+Use Python 3.10 or later and Node.js 20 or later for the offline checks.
 
 ## Search and reference data
 
