@@ -2,9 +2,9 @@
     <article>
       <p class="eyebrow" lang="de">Datenschutzerklärung</p>
       <h1>Privacy Policy</h1>
-      <p>Last updated <time datetime="2026-12-21">21 December 2026</time></p>
+      <p>Last updated <time datetime="2026-12-22">22 December 2026</time></p>
       <p>You can browse the Flagpack for Elixir documentation without an account.
-        The site uses no analytics or advertising scripts and sets no tracking cookies.
+        I use <a href="#analytics">Plausible</a> to measure site usage without tracking cookies or advertising scripts.
         The fonts, scripts and flag images are served with the site.</p>
 
       <section id="controller" class="guide-section">
@@ -29,6 +29,22 @@
           contractual clauses for applicable transfers in the
           <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.
           See also <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a>.</p>
+      </section>
+
+      <section id="analytics" class="guide-section">
+        <h2>Usage statistics</h2>
+        <p>I use Plausible Analytics at plausible.farens.me, hosted by Hetzner Online GmbH,
+          to count page views, flag searches, previews, playground changes and selected clicks
+          such as copies and downloads. My legitimate interest is understanding which parts of
+          the documentation people use so I can improve them (Article 6(1)(f) GDPR).</p>
+        <p>Statistics include page paths, recognized flag codes, search outcomes and preset
+          action labels. I do not send free text, clipboard contents, query strings, URL fragments
+          or referrers to Plausible. The site skips analytics when your browser signals Do Not
+          Track or Global Privacy Control.</p>
+        <p>Plausible uses your IP address and browser information to estimate location,
+          identify device type and distinguish visitors with a daily changing identifier.
+          The analytics database stores neither the original IP address nor the full user agent.
+          I keep statistics for long-term comparisons until the site closes or I delete them earlier.</p>
       </section>
 
       <section id="browser" class="guide-section">

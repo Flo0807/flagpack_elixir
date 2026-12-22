@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="<%= @root %>styles.css">
   <script>try { if (localStorage.getItem('flagpack-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <%= if @page in ["gallery", "docs", "playground"] do %><script defer src="<%= @root %>catalog.js"></script><% end %>
+  <script defer src="<%= @root %>analytics.js"></script>
   <script defer src="<%= @root %>app.js"></script>
 </head>
 <body data-root="<%= @root %>">

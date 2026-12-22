@@ -30,6 +30,7 @@ class Document(HTMLParser):
         self.og_url = ""
         self.h1: list[str] = []
         self.links: list[str] = []
+        self.scripts: list[str] = []
         self.footer_links: list[str] = []
         self._in_footer = False
         self.ids: set[str] = set()
@@ -58,6 +59,8 @@ class Document(HTMLParser):
             self.links.append(values["href"])
         if tag in {"img", "script"} and values.get("src"):
             self.links.append(values["src"])
+            if tag == "script":
+                self.scripts.append(values["src"])
             if tag == "img":
                 self.images.add(values["src"].split("/")[-1])
         if tag == "title":
@@ -181,6 +184,8 @@ def check_page_metadata(pages: dict[str, tuple[Path, Document]]) -> None:
 def check_links(root: Path, pages: dict[str, tuple[Path, Document]]) -> None:
     require((root / "social.png").is_file(), "missing social preview")
     for source, (_, document) in pages.items():
+        scripts = [urljoin(page_url(source), src) for src in document.scripts]
+        require(scripts.count(page_url("analytics.js")) == 1, f"{source} must load analytics.js exactly once")
         footer_urls = {urljoin(page_url(source), link) for link in document.footer_links}
         for legal_path in LEGAL_PATHS:
             require(page_url(legal_path) in footer_urls, f"{source} misses footer link to {legal_path}")
